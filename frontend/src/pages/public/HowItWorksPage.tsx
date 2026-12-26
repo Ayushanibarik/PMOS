@@ -46,7 +46,7 @@ export const HowItWorksPage: React.FC = () => {
             desc: 'Export a PDF summary or generate a secure, time-limited access code for your doctor. Clinicians can review your trends and add consultation notes without altering your original records.'
           }
         ].map((s, idx) => (
-          <div key={idx} className="bg-white p-6 rounded-2xl border border-ivory-300 shadow-subtle flex gap-6 items-start">
+          <div key={idx} className="bg-white p-6 rounded-2xl border border-parchment-300 shadow-subtle flex gap-6 items-start">
             <span className="font-serif text-3xl font-bold text-lavender-400 flex-shrink-0">
               {s.step}
             </span>

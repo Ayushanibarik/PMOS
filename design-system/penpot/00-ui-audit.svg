@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 900" width="1440" height="900" font-family="Source Sans 3, system-ui, sans-serif">
+  <rect width="1440" height="900" fill="#F6F4EF"/>
+  <rect x="0" y="0" width="1440" height="68" fill="#FFFFFF"/>
+  <line x1="0" y1="68" x2="1440" y2="68" stroke="#E2DDD2" stroke-width="1"/>
+  <text x="56" y="42" font-family="Newsreader, Georgia, serif" font-size="22" font-weight="600" fill="#1C2321">00 · CycleAware Legacy 4-Point UI Audit</text>
+  <text x="1384" y="41" text-anchor="end" font-size="13" font-weight="600" fill="#666056">BEFORE REIMAGINATION · PENPOT AUDIT BOARD</text>
+
+  <!-- Summary KPI Strip -->
+  <g transform="translate(56, 100)">
+    <rect width="310" height="108" rx="12" fill="#FFFFFF" stroke="#E2DDD2"/>
+    <text x="24" y="34" font-size="11" font-weight="600" fill="#666056" letter-spacing="0.8">COLOR FAMILIES</text>
+    <text x="24" y="74" font-family="Newsreader, Georgia, serif" font-size="40" font-weight="500" fill="#B3372C">11</text>
+    <text x="24" y="94" font-size="13" fill="#49443D">Duplicate greens &amp; purples (sage + emerald)</text>
+
+    <g transform="translate(338, 0)">
+      <rect width="310" height="108" rx="12" fill="#FFFFFF" stroke="#E2DDD2"/>
+      <text x="24" y="34" font-size="11" font-weight="600" fill="#666056" letter-spacing="0.8">BORDER RADII</text>
+      <text x="24" y="74" font-family="Newsreader, Georgia, serif" font-size="40" font-weight="500" fill="#A06A14">8</text>
+      <text x="24" y="94" font-size="13" fill="#49443D">Mixed rounded / lg / xl / 2xl / 3xl / full</text>
+    </g>
+
+    <g transform="translate(676, 0)">
+      <rect width="310" height="108" rx="12" fill="#FFFFFF" stroke="#E2DDD2"/>
+      <text x="24" y="34" font-size="11" font-weight="600" fill="#666056" letter-spacing="0.8">SHADOW TOKENS</text>
+      <text x="24" y="74" font-family="Newsreader, Georgia, serif" font-size="40" font-weight="500" fill="#A06A14">8</text>
+      <text x="24" y="94" font-size="13" fill="#49443D">Inconsistent depth (subtle, sm, card, 2xl)</text>
+    </g>
+
+    <g transform="translate(1014, 0)">
+      <rect width="314" height="108" rx="12" fill="#FFFFFF" stroke="#E2DDD2"/>
+      <text x="24" y="34" font-size="11" font-weight="600" fill="#666056" letter-spacing="0.8">NATIVE ALERT() / CONFIRM()</text>
+      <text x="24" y="74" font-family="Newsreader, Georgia, serif" font-size="40" font-weight="500" fill="#B3372C">17</text>
+      <text x="24" y="94" font-size="13" fill="#49443D">Files blocking UX with browser popups</text>
+    </g>
+  </g>
+
+  <!-- 4-Point Audit Matrix -->
+  <g transform="translate(56, 244)">
+    <rect width="1328" height="420" rx="14" fill="#FFFFFF" stroke="#E2DDD2"/>
+    <text x="28" y="40" font-family="Newsreader, Georgia, serif" font-size="20" font-weight="500" fill="#1C2321">Identified Systemic Defects &amp; Remediation Plan</text>
+    <line x1="28" y1="58" x2="1300" y2="58" stroke="#EEEAE1"/>
+
+    <!-- Row headers -->
+    <text x="28" y="84" font-size="11" font-weight="700" fill="#666056" letter-spacing="0.6">AUDIT AXIS</text>
+    <text x="250" y="84" font-size="11" font-weight="700" fill="#666056" letter-spacing="0.6">LEGACY DEFECT</text>
+    <text x="790" y="84" font-size="11" font-weight="700" fill="#666056" letter-spacing="0.6">REIMAGINED V2 STANDARD</text>
+    <line x1="28" y1="98" x2="1300" y2="98" stroke="#EEEAE1"/>
+
+    <!-- Row 1 -->
+    <text x="28" y="132" font-size="14" font-weight="600" fill="#1C2321">1. Brand &amp; Palette</text>
+    <text x="250" y="132" font-size="13" fill="#49443D">Cliché plum/rose/lavender palette + boxed Heart logo</text>
+    <text x="790" y="132" font-size="13" fill="#1B4D4B" font-weight="600">Botanical Cypress (#1B4D4B) + Terracotta (#B85A48) + Warm Linen</text>
+    <line x1="28" y1="156" x2="1300" y2="156" stroke="#F1EEE8"/>
+
+    <!-- Row 2 -->
+    <text x="28" y="190" font-size="14" font-weight="600" fill="#1C2321">2. Typography</text>
+    <text x="250" y="190" font-size="13" fill="#49443D">Default Inter + tiny 10px labels; no tabular numerals</text>
+    <text x="790" y="190" font-size="13" fill="#1B4D4B" font-weight="600">Newsreader + Source Sans 3 + IBM Plex Mono (min 12px caption)</text>
+    <line x1="28" y1="214" x2="1300" y2="214" stroke="#F1EEE8"/>
+
+    <!-- Row 3 -->
+    <text x="28" y="248" font-size="14" font-weight="600" fill="#1C2321">3. Layout &amp; Nesting</text>
+    <text x="250" y="248" font-size="13" fill="#49443D">178 heavy borders, rounded-3xl boxes inside boxes</text>
+    <text x="790" y="248" font-size="13" fill="#1B4D4B" font-weight="600">Flat tonal surfaces, single hairline dividers, deliberate role radii</text>
+    <line x1="28" y1="272" x2="1300" y2="272" stroke="#F1EEE8"/>
+
+    <!-- Row 4 -->
+    <text x="28" y="306" font-size="14" font-weight="600" fill="#1C2321">4. Role Separation</text>
+    <text x="250" y="306" font-size="13" fill="#49443D">Clinician &amp; Admin lacked shells, nav, logout &amp; theme shift</text>
+    <text x="790" y="306" font-size="13" fill="#1B4D4B" font-weight="600">Distinct Patient Sanctuary, Clinical Workbench &amp; Field Mode shells</text>
+    <line x1="28" y1="330" x2="1300" y2="330" stroke="#F1EEE8"/>
+
+    <!-- Row 5 -->
+    <text x="28" y="364" font-size="14" font-weight="600" fill="#1C2321">5. Broken UI Wiring</text>
+    <text x="250" y="364" font-size="13" fill="#49443D">Missing pai/betaDrift props, hardcoded Oct 2026 calendar</text>
+    <text x="790" y="364" font-size="13" fill="#1B4D4B" font-weight="600">Full data wiring, dynamic today date, custom toast/confirm system</text>
+    <line x1="28" y1="388" x2="1300" y2="388" stroke="#F1EEE8"/>
+
+    <text x="28" y="408" font-size="12" fill="#666056">Also discovered: missing /vite.svg favicon causing console 404; buzzword subtitle "Hormonal Health Intel" in Navbar.</text>
+  </g>
+
+  <!-- Explicit Constraint Banner -->
+  <g transform="translate(56, 700)">
+    <rect width="1328" height="128" rx="14" fill="#EAF2F1" stroke="#C2D9D6"/>
+    <text x="32" y="44" font-size="12" font-weight="700" fill="#1B4D4B" letter-spacing="0.8">EXPLICIT PRODUCT IDENTITY GUARDRAIL</text>
+    <text x="32" y="76" font-family="Newsreader, Georgia, serif" font-size="22" fill="#1C2321">Zero recycled templates. Not ZeroTrust dark obsidian. Not generic pink period-tracker clichés.</text>
+    <text x="32" y="106" font-size="14" fill="#49443D">Every surface, mark, color, font pairing, and shell is authored originally for CycleAware — a calm, dignified, medically grounded platform.</text>
+  </g>
+</svg>

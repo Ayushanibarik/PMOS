@@ -32,7 +32,7 @@ export const PatternObservationsPage: React.FC = () => {
   return (
     <div className="space-y-8 text-left max-w-4xl mx-auto">
       {/* Header */}
-      <div className="bg-white p-6 rounded-3xl border border-ivory-300 shadow-subtle space-y-1">
+      <div className="bg-white p-6 rounded-[16px] border border-parchment-300 shadow-subtle space-y-1">
         <h1 className="font-serif text-2xl font-bold text-plum-900">
           Evidence-Informed Pattern Observations
         </h1>
@@ -58,10 +58,10 @@ export const PatternObservationsPage: React.FC = () => {
           summary.observations.map((obs) => (
             <div
               key={obs.id}
-              className={`p-6 rounded-3xl border shadow-subtle space-y-3 transition-colors ${
+              className={`p-6 rounded-[16px] border shadow-subtle space-y-3 transition-colors ${
                 obs.observation_type === 'follow_up_observation'
                   ? 'bg-rose-50/40 border-rose-200'
-                  : 'bg-white border-ivory-300'
+                  : 'bg-white border-parchment-300'
               }`}
             >
               <div className="flex justify-between items-center text-xs">
@@ -86,7 +86,7 @@ export const PatternObservationsPage: React.FC = () => {
               </p>
 
               {/* Evidence Details */}
-              <div className="p-3 bg-ivory-50 rounded-xl border border-ivory-200 text-xs space-y-1">
+              <div className="p-3 bg-parchment-50 rounded-xl border border-parchment-200 text-xs space-y-1">
                 <div className="text-[10px] font-bold text-slate-400 uppercase tracking-wider">
                   Clinical Evidence Basis
                 </div>
@@ -108,14 +108,14 @@ export const PatternObservationsPage: React.FC = () => {
             </div>
           ))
         ) : (
-          <div className="bg-white p-12 rounded-3xl border border-ivory-300 text-center text-xs text-slate-400">
+          <div className="bg-white p-12 rounded-[16px] border border-parchment-300 text-center text-xs text-slate-400">
             No pattern flags detected. Your records align within reference bounds.
           </div>
         )}
       </div>
 
       {/* Evidence Source Citation Footer */}
-      <div className="bg-white p-6 rounded-3xl border border-ivory-300 shadow-subtle space-y-2 text-xs text-slate-500">
+      <div className="bg-white p-6 rounded-[16px] border border-parchment-300 shadow-subtle space-y-2 text-xs text-slate-500">
         <div className="font-bold text-plum-900 flex items-center gap-1.5">
           <BookOpen className="w-4 h-4 text-plum-800" />
           <span>Clinical Reference Standard</span>

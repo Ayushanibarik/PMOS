@@ -1,29 +1,11 @@
 import React, { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
-import { 
-  Heart, 
-  Calendar, 
-  TrendingUp, 
-  Activity, 
-  AlertCircle, 
-  FileText, 
-  Plus, 
-  Share2, 
-  Clock,
-  ArrowRight
-} from 'lucide-react'
-import { 
-  ResponsiveContainer, 
-  BarChart, 
-  Bar, 
-  XAxis, 
-  YAxis, 
-  Tooltip, 
-  CartesianGrid 
-} from 'recharts'
+import { ArrowRight, FileText, Share2 } from 'lucide-react'
 import { api } from '../../services/api'
 import { CycleAnalytics, SymptomTrendItem, ObservationSummary } from '../../types'
 import { CrisisSupportBanner } from '../../components/common/CrisisSupportBanner'
+import { CycleArcRing } from '../../components/common/CycleArcRing'
+import { CycleCadenceChart } from '../../components/common/CycleCadenceChart'
 import { PatternAlignmentCard } from '../../components/dashboard/PatternAlignmentCard'
 import { PhaseCheckinWidget } from '../../components/dashboard/PhaseCheckinWidget'
 
@@ -31,15 +13,26 @@ export const PatientDashboard: React.FC = () => {
   const [analytics, setAnalytics] = useState<CycleAnalytics | null>(null)
   const [symptomTrends, setSymptomTrends] = useState<SymptomTrendItem[]>([])
   const [observations, setObservations] = useState<ObservationSummary | null>(null)
+  const [userName, setUserName] = useState<string>('')
   const [loading, setLoading] = useState(true)
 
   useEffect(() => {
+    try {
+      const raw = localStorage.getItem('cycleaware_user')
+      if (raw) {
+        const parsed = JSON.parse(raw)
+        setUserName((parsed.full_name || '').split(' ')[0])
+      }
+    } catch {
+      // ignore malformed local cache
+    }
+
     async function loadDashboardData() {
       try {
         const [aData, sData, oData] = await Promise.all([
           api.getCycleAnalytics(),
           api.getSymptomTrends(),
-          api.getObservations()
+          api.getObservations(),
         ])
         setAnalytics(aData)
         setSymptomTrends(sData)
@@ -55,274 +48,249 @@ export const PatientDashboard: React.FC = () => {
 
   if (loading) {
     return (
-      <div className="py-20 text-center text-xs text-slate-400 animate-pulse">
-        Loading personalized health records...
+      <div className="space-y-6 animate-pulse">
+        <div className="h-[220px] rounded-[16px] bg-parchment-200/70" />
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
+          <div className="lg:col-span-8 h-[280px] rounded-[16px] bg-parchment-200/70" />
+          <div className="lg:col-span-4 h-[280px] rounded-[16px] bg-parchment-200/70" />
+        </div>
       </div>
     )
   }
 
-  const cycleChartData = (analytics?.cycle_history || []).slice(0, 6).reverse().map((c, i) => ({
-    name: `Cycle ${i + 1}`,
-    length: c.cycle_length_days,
-    irregular: c.is_irregular_by_guideline,
-    date: c.cycle_start_date
-  }))
+  // Determine current cycle day from the newest recorded period start date (prefer API's value if available)
+  const sortedStarts = (analytics?.cycle_history || [])
+    .map((c) => c.cycle_end_date || c.cycle_start_date)
+    .filter(Boolean)
+    .sort()
+  const latestStart = sortedStarts.length > 0 ? sortedStarts[sortedStarts.length - 1] : null
+  const currentCycleDay = latestStart
+    ? Math.max(1, Math.floor((Date.now() - new Date(latestStart).getTime()) / (1000 * 60 * 60 * 24)) + 1)
+    : null
+
+  const cadencePoints = (analytics?.cycle_history || [])
+    .slice(0, 6)
+    .reverse()
+    .map((c, i) => ({
+      label: `C${i + 1}`,
+      days: c.cycle_length_days,
+      irregular: c.is_irregular_by_guideline,
+    }))
+
+  const irregularCount = analytics?.irregular_cycles_count || 0
+  const totalCycles = analytics?.total_recorded_cycles || 0
+
+  const headlineCopy =
+    totalCycles === 0
+      ? 'Your personal cycle record is ready.'
+      : irregularCount > 0
+      ? 'Some of your cycles have been longer or more varied lately.'
+      : 'Your recent cycles look steady and consistent.'
+
+  const subCopy =
+    totalCycles === 0
+      ? 'Start by recording your most recent period dates. Over time, CycleAware summarizes patterns in calm, plain language.'
+      : irregularCount > 0
+      ? `${irregularCount} of your ${totalCycles} recorded cycles fell outside the typical 21–35 day window. This app does not diagnose — consider sharing this summary at your next checkup.`
+      : 'Continue logging cycles and symptoms so your longitudinal history stays accurate for future visits.'
+
+  const paiScore = observations?.pattern_alignment_index?.pai_score
+  const statusLabel =
+    totalCycles === 0
+      ? { text: 'Gathering history', dot: 'bg-parchment-400', fg: 'text-parchment-700' }
+      : paiScore !== undefined && paiScore >= 65
+      ? { text: 'Worth discussing', dot: 'bg-ochre-500', fg: 'text-ochre-700' }
+      : paiScore !== undefined && paiScore >= 35
+      ? { text: 'Mild overlap', dot: 'bg-ochre-500', fg: 'text-ochre-700' }
+      : { text: 'Typical rhythm', dot: 'bg-sage-500', fg: 'text-sage-700' }
 
   return (
-    <div className="space-y-6 text-left">
-      {/* Crisis and Mental Health Emergency Support (U13 Clinical Safety) */}
-      <CrisisSupportBanner />
+    <div className="space-y-6">
+      {/* Hero Focal Card: Cycle Arc Ring + Calm Plain-Language Greeting */}
+      <section className="bg-white rounded-[16px] border border-parchment-300 shadow-surface p-6 sm:p-8 flex flex-col md:flex-row items-center md:items-start gap-7">
+        <CycleArcRing
+          currentDay={currentCycleDay}
+          expectedLength={analytics?.median_cycle_length || analytics?.average_cycle_length || 30}
+        />
 
-      {/* Welcome & Status Header */}
-      <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 bg-white p-6 rounded-3xl border border-ivory-300 shadow-subtle">
-        <div className="space-y-1">
-          <div className="flex items-center gap-2">
-            <h1 className="font-serif text-2xl font-bold text-plum-900">
-              Health Monitoring Overview
+        <div className="flex-1 min-w-0 space-y-4 text-center md:text-left">
+          <div className="space-y-1.5">
+            <p className="text-[11.5px] font-semibold uppercase tracking-[0.09em] text-cypress-600">
+              {userName ? `Welcome back, ${userName}` : 'Your health overview'}
+            </p>
+            <h1 className="font-serif text-[26px] sm:text-[32px] leading-[1.18] font-medium text-parchment-900">
+              {headlineCopy}
             </h1>
-            <span className="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-sage-50 text-sage-700 border border-sage-200">
-              Active Tracking
-            </span>
+            <p className="text-[14.5px] text-parchment-700 leading-relaxed max-w-2xl">
+              {subCopy}
+            </p>
           </div>
-          <p className="text-xs text-slate-500">
-            Longitudinal menstrual records, symptom associations, and evidence-informed pattern recognition.
-          </p>
-        </div>
 
-        {/* Quick Actions */}
-        <div className="flex items-center gap-2">
-          <Link
-            to="/app/cycles"
-            className="flex items-center gap-1.5 px-3.5 py-2 bg-plum-800 hover:bg-plum-700 text-white rounded-xl text-xs font-semibold shadow-subtle transition-colors"
-          >
-            <Calendar className="w-3.5 h-3.5 text-rose-300" />
-            <span>Open Calendar</span>
-          </Link>
-          <a
-            href="/api/v1/reports/download/pdf"
-            target="_blank"
-            className="flex items-center gap-1.5 px-3.5 py-2 bg-ivory-100 hover:bg-ivory-200 border border-ivory-300 text-slate-700 rounded-xl text-xs font-semibold transition-colors"
-          >
-            <FileText className="w-3.5 h-3.5 text-plum-700" />
-            <span>Export PDF</span>
-          </a>
-        </div>
-      </div>
-
-      {/* 4 Stat Cards */}
-      <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
-        <div className="bg-white p-5 rounded-2xl border border-ivory-300 shadow-subtle space-y-1.5">
-          <div className="text-[11px] font-semibold text-slate-400 uppercase tracking-wider">
-            Total Cycles Logged
-          </div>
-          <div className="text-2xl font-bold text-plum-900">
-            {analytics?.total_recorded_cycles || 0}
-          </div>
-          <div className="text-[10px] text-slate-500">
-            {analytics?.has_sufficient_data ? 'Sufficient for trend analysis' : 'Min 3 cycles recommended'}
-          </div>
-        </div>
-
-        <div className="bg-white p-5 rounded-2xl border border-ivory-300 shadow-subtle space-y-1.5">
-          <div className="text-[11px] font-semibold text-slate-400 uppercase tracking-wider">
-            Average Cycle Length
-          </div>
-          <div className="text-2xl font-bold text-plum-900">
-            {analytics?.average_cycle_length ? `${analytics.average_cycle_length}d` : '—'}
-          </div>
-          <div className="text-[10px] text-slate-500">
-            Median: {analytics?.median_cycle_length || '—'} days
-          </div>
-        </div>
-
-        <div className="bg-white p-5 rounded-2xl border border-ivory-300 shadow-subtle space-y-1.5">
-          <div className="text-[11px] font-semibold text-slate-400 uppercase tracking-wider">
-            Cycle Length Variation
-          </div>
-          <div className="text-2xl font-bold text-plum-900">
-            {analytics?.cycle_length_variation_std !== null ? `+/- ${analytics?.cycle_length_variation_std}d` : '—'}
-          </div>
-          <div className="text-[10px] text-slate-500">
-            Standard deviation across cycles
-          </div>
-        </div>
-
-        <div className="bg-white p-5 rounded-2xl border border-ivory-300 shadow-subtle space-y-1.5">
-          <div className="text-[11px] font-semibold text-slate-400 uppercase tracking-wider">
-            Guideline Irregularity
-          </div>
-          <div className="text-2xl font-bold text-rose-600">
-            {analytics?.irregular_cycles_count || 0}
-          </div>
-          <div className="text-[10px] text-slate-500">
-            Cycles outside 21–35 day range
-          </div>
-        </div>
-      </div>
-
-      {/* Phase Check-in Widget (U01: 3-Checkpoint Phase Micro-Logging) */}
-      <PhaseCheckinWidget />
-
-      {/* Pattern Alignment Index (U09: Multi-Axial Risk Representation) */}
-      <PatternAlignmentCard />
-
-      {/* Main Grid: Cycle Chart + Prediction / Observations */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
-        {/* Left: Cycle Trend Chart (8 cols) */}
-        <div className="lg:col-span-8 bg-white p-6 rounded-3xl border border-ivory-300 shadow-subtle space-y-4">
-          <div className="flex items-center justify-between">
+          {/* Inline Hairline Summary Strip (Replaces 4 identical boxes) */}
+          <dl className="pt-4 border-t border-parchment-200 grid grid-cols-2 sm:grid-cols-4 gap-4 text-left">
             <div>
-              <h2 className="font-serif font-bold text-lg text-plum-900">
-                Cycle Length History
+              <dt className="text-[12px] text-parchment-600">Recorded cycles</dt>
+              <dd className="text-[16px] font-semibold text-parchment-900 tabular-nums mt-0.5">
+                {totalCycles} {totalCycles === 1 ? 'cycle' : 'cycles'}
+              </dd>
+            </div>
+            <div>
+              <dt className="text-[12px] text-parchment-600">Typical length</dt>
+              <dd className="text-[16px] font-semibold text-parchment-900 tabular-nums mt-0.5">
+                {analytics?.average_cycle_length ? `${analytics.average_cycle_length}d` : '—'}
+                {analytics?.median_cycle_length ? (
+                  <span className="text-[12.5px] font-normal text-parchment-600 ml-1">
+                    (med {analytics.median_cycle_length}d)
+                  </span>
+                ) : null}
+              </dd>
+            </div>
+            <div>
+              <dt className="text-[12px] text-parchment-600">Next window</dt>
+              <dd className="text-[16px] font-semibold text-cypress-700 tabular-nums mt-0.5">
+                {analytics?.prediction?.window_start_date
+                  ? `${analytics.prediction.window_start_date.slice(5)} – ${analytics.prediction.window_end_date?.slice(5)}`
+                  : 'Needs 3 cycles'}
+              </dd>
+            </div>
+            <div>
+              <dt className="text-[12px] text-parchment-600">Pattern summary</dt>
+              <dd className={`inline-flex items-center gap-1.5 text-[15px] font-semibold mt-0.5 ${statusLabel.fg}`}>
+                <span className={`w-2 h-2 rounded-full ${statusLabel.dot}`} />
+                {statusLabel.text}
+              </dd>
+            </div>
+          </dl>
+        </div>
+      </section>
+
+      {/* Main Grid: Cycle Cadence Curve + Check-in & Share Actions */}
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <div className="lg:col-span-8 bg-white rounded-[16px] border border-parchment-300 shadow-surface p-6 space-y-4">
+          <div className="flex flex-wrap items-baseline justify-between gap-2">
+            <div>
+              <h2 className="font-serif text-[21px] font-medium text-parchment-900">
+                Cycle rhythm over time
               </h2>
-              <p className="text-xs text-slate-400">
-                Grey dashed lines mark standard adult reference limits (21 to 35 days)
+              <p className="text-[13px] text-parchment-600 mt-0.5">
+                Shaded band marks the typical 21–35 day reference range for adults.
               </p>
             </div>
-            <Link to="/app/cycles" className="text-xs font-semibold text-plum-800 hover:underline">
-              View All &rarr;
+            <Link to="/app/cycles" className="text-[13px] font-semibold text-cypress-600 hover:underline whitespace-nowrap">
+              Open calendar &rarr;
             </Link>
           </div>
 
-          {cycleChartData.length > 0 ? (
-            <div className="h-64 w-full pt-4">
-              <ResponsiveContainer width="100%" height="100%">
-                <BarChart data={cycleChartData} margin={{ top: 10, right: 10, left: -20, bottom: 0 }}>
-                  <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#EFEBF2" />
-                  <XAxis dataKey="name" tick={{ fontSize: 11, fill: '#758091' }} tickLine={false} />
-                  <YAxis domain={[15, 60]} tick={{ fontSize: 11, fill: '#758091' }} tickLine={false} unit="d" />
-                  <Tooltip
-                    contentStyle={{ backgroundColor: '#FFFFFF', borderRadius: 12, border: '1px solid #FAF8F5', fontSize: 11 }}
-                    formatter={(val: any) => [`${val} days`, 'Cycle Length']}
-                  />
-                  <Bar
-                    dataKey="length"
-                    fill="#422B46"
-                    radius={[6, 6, 0, 0]}
-                  />
-                </BarChart>
-              </ResponsiveContainer>
-            </div>
-          ) : (
-            <div className="py-16 text-center text-xs text-slate-400">
-              No cycles recorded yet. Log two or more periods to visualize length trends.
-            </div>
-          )}
+          <CycleCadenceChart points={cadencePoints} height={220} />
 
-          <div className="p-3 bg-ivory-50 rounded-xl text-xs text-slate-600 flex items-center justify-between">
-            <span><strong>Guideline Assessment:</strong> {analytics?.guideline_status}</span>
-            <span className="text-[10px] text-lavender-500">2023 International Guidelines</span>
-          </div>
+          {analytics?.guideline_status && (
+            <p className="pt-3 border-t border-parchment-200 text-[13px] text-parchment-700">
+              <strong className="text-parchment-900">Summary note:</strong> {analytics.guideline_status}
+            </p>
+          )}
         </div>
 
-        {/* Right: Predictions & Quick Summary (4 cols) */}
-        <div className="lg:col-span-4 space-y-6">
-          {/* Prediction Window Box */}
-          <div className="bg-plum-900 text-ivory-100 p-6 rounded-3xl space-y-3 shadow-card">
-            <div className="flex items-center gap-2">
-              <Clock className="w-4 h-4 text-rose-300" />
-              <h3 className="font-serif font-bold text-base text-white">
-                Next Period Window
+        <div className="lg:col-span-4 space-y-5 flex flex-col">
+          <PhaseCheckinWidget />
+
+          <div className="bg-white rounded-[16px] border border-parchment-300 shadow-surface p-6 space-y-4 flex-1 flex flex-col justify-between">
+            <div className="space-y-2">
+              <h3 className="font-serif text-[19px] font-medium text-parchment-900">
+                Share with your doctor
               </h3>
+              <p className="text-[13.5px] text-parchment-700 leading-relaxed">
+                Download a clean clinical summary or grant temporary read-only access for your next appointment.
+              </p>
             </div>
-
-            {analytics?.prediction?.predicted_start_date ? (
-              <div className="space-y-2">
-                <div className="text-2xl font-bold text-rose-200">
-                  {analytics.prediction.predicted_start_date}
-                </div>
-                <div className="text-xs text-ivory-200">
-                  Expected window: {analytics.prediction.window_start_date} to {analytics.prediction.window_end_date}
-                </div>
-                <div className="pt-2 text-[10px] text-ivory-300/80 leading-relaxed border-t border-plum-800">
-                  {analytics.prediction.explanation}
-                </div>
-              </div>
-            ) : (
-              <div className="text-xs text-ivory-200/80 leading-relaxed">
-                {analytics?.prediction?.explanation || 'Log at least 3 completed cycles to compute a statistical prediction window.'}
-              </div>
-            )}
-          </div>
-
-          {/* Pattern Observations Preview */}
-          <div className="bg-white p-6 rounded-3xl border border-ivory-300 shadow-subtle space-y-4">
-            <div className="flex items-center justify-between">
-              <h3 className="font-serif font-bold text-base text-plum-900 flex items-center gap-2">
-                <AlertCircle className="w-4 h-4 text-rose-500" />
-                <span>Pattern Observations</span>
-              </h3>
-              <Link to="/app/observations" className="text-xs font-semibold text-plum-800 hover:underline">
-                Details &rarr;
+            <div className="flex flex-wrap gap-2 pt-2">
+              <a
+                href="/api/v1/reports/download/pdf"
+                target="_blank"
+                rel="noreferrer"
+                className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-[9px] bg-cypress-600 hover:bg-cypress-700 text-white text-[13px] font-semibold transition-colors"
+              >
+                <FileText className="w-3.5 h-3.5" />
+                Export PDF
+              </a>
+              <Link
+                to="/app/sharing"
+                className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-[9px] border border-parchment-300 bg-parchment-50 hover:bg-parchment-200 text-parchment-900 text-[13px] font-semibold transition-colors"
+              >
+                <Share2 className="w-3.5 h-3.5" />
+                Manage access
               </Link>
             </div>
+          </div>
+        </div>
+      </div>
 
-            <div className="space-y-2.5">
-              {observations?.observations && observations.observations.length > 0 ? (
-                observations.observations.slice(0, 2).map((obs) => (
-                  <div key={obs.id} className="p-3 bg-ivory-50 rounded-xl border border-ivory-200 text-xs space-y-1">
-                    <div className="font-bold text-plum-900">{obs.title}</div>
-                    <p className="text-[11px] text-slate-600 line-clamp-2 leading-relaxed">
-                      {obs.description}
+      {/* Properly Wired Plain-Language Pattern Overview (Fixes missing prop bug!) */}
+      <PatternAlignmentCard pai={observations?.pattern_alignment_index} />
+
+      {/* Recent Symptoms & Observations Split */}
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <div className="lg:col-span-6 bg-white rounded-[16px] border border-parchment-300 shadow-surface p-6 space-y-4">
+          <div className="flex items-center justify-between">
+            <h2 className="font-serif text-[20px] font-medium text-parchment-900">
+              Recent observations
+            </h2>
+            <Link to="/app/observations" className="text-[13px] font-semibold text-cypress-600 hover:underline">
+              View all <ArrowRight className="w-3.5 h-3.5 inline" />
+            </Link>
+          </div>
+          {observations?.observations && observations.observations.length > 0 ? (
+            <ul className="divide-y divide-parchment-200">
+              {observations.observations.slice(0, 3).map((obs) => (
+                <li key={obs.id} className="py-3.5 first:pt-0 last:pb-0 space-y-1">
+                  <p className="text-[14px] font-semibold text-parchment-900">{obs.title}</p>
+                  <p className="text-[13px] text-parchment-700 leading-relaxed">{obs.description}</p>
+                </li>
+              ))}
+            </ul>
+          ) : (
+            <p className="py-6 text-[13.5px] text-parchment-600">
+              No notable pattern observations right now.
+            </p>
+          )}
+        </div>
+
+        <div className="lg:col-span-6 bg-white rounded-[16px] border border-parchment-300 shadow-surface p-6 space-y-4">
+          <div className="flex items-center justify-between">
+            <h2 className="font-serif text-[20px] font-medium text-parchment-900">
+              Frequently logged symptoms
+            </h2>
+            <Link to="/app/symptoms" className="text-[13px] font-semibold text-cypress-600 hover:underline">
+              Open journal <ArrowRight className="w-3.5 h-3.5 inline" />
+            </Link>
+          </div>
+          {symptomTrends.length > 0 ? (
+            <ul className="divide-y divide-parchment-200">
+              {symptomTrends.slice(0, 4).map((trend, i) => (
+                <li key={i} className="py-3 first:pt-0 last:pb-0 flex items-center justify-between gap-4">
+                  <div className="min-w-0">
+                    <p className="text-[14px] font-semibold text-parchment-900 truncate">
+                      {trend.symptom_name}
+                    </p>
+                    <p className="text-[12.5px] text-parchment-600 capitalize">
+                      {trend.category} · Avg severity {trend.average_severity} / 5
                     </p>
                   </div>
-                ))
-              ) : (
-                <div className="text-xs text-slate-400 py-4 text-center">
-                  No observation flags detected in current tracking data.
-                </div>
-              )}
-            </div>
-
-            <div className="pt-1 text-[10px] text-slate-400">
-              * Non-diagnostic. Discuss patterns with your physician.
-            </div>
-          </div>
-        </div>
-      </div>
-
-      {/* Bottom Section: Recent Symptoms Breakdown */}
-      <div className="bg-white p-6 rounded-3xl border border-ivory-300 shadow-subtle space-y-4">
-        <div className="flex items-center justify-between">
-          <div>
-            <h2 className="font-serif font-bold text-lg text-plum-900">
-              Frequently Recorded Symptoms
-            </h2>
-            <p className="text-xs text-slate-400">
-              Observed frequencies across your longitudinal health journal
-            </p>
-          </div>
-          <Link to="/app/symptoms" className="text-xs font-semibold text-plum-800 hover:underline">
-            Manage Symptoms &rarr;
-          </Link>
-        </div>
-
-        {symptomTrends.length > 0 ? (
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 text-xs">
-            {symptomTrends.slice(0, 4).map((trend, i) => (
-              <div key={i} className="p-4 bg-ivory-50 rounded-2xl border border-ivory-200 space-y-1.5">
-                <div className="flex justify-between items-center">
-                  <span className="font-bold text-plum-900">{trend.symptom_name}</span>
-                  <span className="px-1.5 py-0.5 rounded text-[10px] font-semibold bg-rose-100 text-rose-700">
-                    {trend.frequency_count}x
+                  <span className="text-[12.5px] font-semibold text-terracotta-700 bg-terracotta-50 px-2.5 py-1 rounded-full tabular-nums shrink-0">
+                    {trend.frequency_count}×
                   </span>
-                </div>
-                <div className="text-[11px] text-slate-500">
-                  Category: <span className="capitalize">{trend.category}</span>
-                </div>
-                <div className="text-[11px] text-slate-500">
-                  Avg Severity: <strong>{trend.average_severity} / 5</strong>
-                </div>
-              </div>
-            ))}
-          </div>
-        ) : (
-          <div className="py-8 text-center text-xs text-slate-400">
-            No symptoms recorded yet. Track daily symptoms to observe cycle associations.
-          </div>
-        )}
+                </li>
+              ))}
+            </ul>
+          ) : (
+            <p className="py-6 text-[13.5px] text-parchment-600">
+              No symptoms logged yet. Record entries in your journal to spot patterns.
+            </p>
+          )}
+        </div>
       </div>
+
+      {/* Calm, Accessible Emotional Support Footer Strip */}
+      <CrisisSupportBanner />
     </div>
   )
 }
-

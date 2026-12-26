@@ -86,7 +86,7 @@ export const HealthMeasurementsPage: React.FC = () => {
   return (
     <div className="space-y-8 text-left">
       {/* Header */}
-      <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 bg-white p-6 rounded-3xl border border-ivory-300 shadow-subtle">
+      <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 bg-white p-6 rounded-[16px] border border-parchment-300 shadow-subtle">
         <div className="space-y-1">
           <h1 className="font-serif text-2xl font-bold text-plum-900">
             Physiological & Metabolic Measurements
@@ -104,7 +104,7 @@ export const HealthMeasurementsPage: React.FC = () => {
             className={`flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold border transition-colors ${
               bodyNeutralMode
                 ? 'bg-plum-50 border-plum-300 text-plum-800'
-                : 'bg-white border-ivory-300 text-slate-600 hover:bg-ivory-100'
+                : 'bg-white border-parchment-300 text-slate-600 hover:bg-parchment-100'
             }`}
             title="Body-Neutral Mode suppresses triggering weight numbers and highlights metabolic health"
           >
@@ -129,7 +129,7 @@ export const HealthMeasurementsPage: React.FC = () => {
 
       {/* Latest Metrics Summary Cards */}
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
-        <div className="bg-white p-5 rounded-2xl border border-ivory-300 shadow-subtle space-y-1">
+        <div className="bg-white p-5 rounded-2xl border border-parchment-300 shadow-subtle space-y-1">
           <div className="text-[11px] font-semibold text-slate-400 uppercase tracking-wider">
             Latest Weight
           </div>
@@ -147,7 +147,7 @@ export const HealthMeasurementsPage: React.FC = () => {
           </div>
         </div>
 
-        <div className="bg-white p-5 rounded-2xl border border-ivory-300 shadow-subtle space-y-1">
+        <div className="bg-white p-5 rounded-2xl border border-parchment-300 shadow-subtle space-y-1">
           <div className="text-[11px] font-semibold text-slate-400 uppercase tracking-wider">
             Waist Circumference
           </div>
@@ -159,7 +159,7 @@ export const HealthMeasurementsPage: React.FC = () => {
           </div>
         </div>
 
-        <div className="bg-white p-5 rounded-2xl border border-ivory-300 shadow-subtle space-y-1">
+        <div className="bg-white p-5 rounded-2xl border border-parchment-300 shadow-subtle space-y-1">
           <div className="text-[11px] font-semibold text-slate-400 uppercase tracking-wider">
             Blood Pressure
           </div>
@@ -171,7 +171,7 @@ export const HealthMeasurementsPage: React.FC = () => {
           </div>
         </div>
 
-        <div className="bg-white p-5 rounded-2xl border border-ivory-300 shadow-subtle space-y-1">
+        <div className="bg-white p-5 rounded-2xl border border-parchment-300 shadow-subtle space-y-1">
           <div className="text-[11px] font-semibold text-slate-400 uppercase tracking-wider">
             Sleep Duration
           </div>
@@ -187,7 +187,7 @@ export const HealthMeasurementsPage: React.FC = () => {
       {/* Grid: Form (5 cols) + Trend Chart (7 cols) */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
         {/* Measurement Form */}
-        <div className="lg:col-span-5 bg-white p-6 rounded-3xl border border-ivory-300 shadow-subtle space-y-4">
+        <div className="lg:col-span-5 bg-white p-6 rounded-[16px] border border-parchment-300 shadow-subtle space-y-4">
           <h2 className="font-serif font-bold text-lg text-plum-900 flex items-center gap-2">
             <Plus className="w-4 h-4 text-rose-500" />
             <span>Record Measurement</span>
@@ -203,7 +203,7 @@ export const HealthMeasurementsPage: React.FC = () => {
                 required
                 value={date}
                 onChange={(e) => setDate(e.target.value)}
-                className="w-full px-3 py-2 border border-ivory-300 rounded-lg focus:outline-none focus:ring-1 focus:ring-plum-700"
+                className="w-full px-3 py-2 border border-parchment-300 rounded-lg focus:outline-none focus:ring-1 focus:ring-plum-700"
               />
             </div>
 
@@ -217,7 +217,7 @@ export const HealthMeasurementsPage: React.FC = () => {
                   step="0.1"
                   value={weight}
                   onChange={(e) => setWeight(e.target.value ? Number(e.target.value) : '')}
-                  className="w-full px-3 py-2 border border-ivory-300 rounded-lg focus:outline-none focus:ring-1 focus:ring-plum-700"
+                  className="w-full px-3 py-2 border border-parchment-300 rounded-lg focus:outline-none focus:ring-1 focus:ring-plum-700"
                 />
               </div>
 
@@ -230,7 +230,7 @@ export const HealthMeasurementsPage: React.FC = () => {
                   step="0.5"
                   value={height}
                   onChange={(e) => setHeight(e.target.value ? Number(e.target.value) : '')}
-                  className="w-full px-3 py-2 border border-ivory-300 rounded-lg focus:outline-none focus:ring-1 focus:ring-plum-700"
+                  className="w-full px-3 py-2 border border-parchment-300 rounded-lg focus:outline-none focus:ring-1 focus:ring-plum-700"
                 />
               </div>
             </div>
@@ -246,7 +246,7 @@ export const HealthMeasurementsPage: React.FC = () => {
                   value={waist}
                   onChange={(e) => setWaist(e.target.value ? Number(e.target.value) : '')}
                   placeholder="Narrowest waist"
-                  className="w-full px-3 py-2 border border-ivory-300 rounded-lg focus:outline-none focus:ring-1 focus:ring-plum-700"
+                  className="w-full px-3 py-2 border border-parchment-300 rounded-lg focus:outline-none focus:ring-1 focus:ring-plum-700"
                 />
               </div>
 
@@ -260,7 +260,7 @@ export const HealthMeasurementsPage: React.FC = () => {
                   value={neckCircumference}
                   onChange={(e) => setNeckCircumference(e.target.value ? Number(e.target.value) : '')}
                   placeholder="Mid-neck (adiposity proxy)"
-                  className="w-full px-3 py-2 border border-ivory-300 rounded-lg focus:outline-none focus:ring-1 focus:ring-plum-700"
+                  className="w-full px-3 py-2 border border-parchment-300 rounded-lg focus:outline-none focus:ring-1 focus:ring-plum-700"
                 />
               </div>
             </div>
@@ -275,7 +275,7 @@ export const HealthMeasurementsPage: React.FC = () => {
                   value={sysBp}
                   onChange={(e) => setSysBp(e.target.value ? Number(e.target.value) : '')}
                   placeholder="e.g., 120"
-                  className="w-full px-3 py-2 border border-ivory-300 rounded-lg focus:outline-none focus:ring-1 focus:ring-plum-700"
+                  className="w-full px-3 py-2 border border-parchment-300 rounded-lg focus:outline-none focus:ring-1 focus:ring-plum-700"
                 />
               </div>
               <div>
@@ -287,7 +287,7 @@ export const HealthMeasurementsPage: React.FC = () => {
                   value={diaBp}
                   onChange={(e) => setDiaBp(e.target.value ? Number(e.target.value) : '')}
                   placeholder="e.g., 80"
-                  className="w-full px-3 py-2 border border-ivory-300 rounded-lg focus:outline-none focus:ring-1 focus:ring-plum-700"
+                  className="w-full px-3 py-2 border border-parchment-300 rounded-lg focus:outline-none focus:ring-1 focus:ring-plum-700"
                 />
               </div>
             </div>
@@ -301,7 +301,7 @@ export const HealthMeasurementsPage: React.FC = () => {
                   type="number"
                   value={restingHr}
                   onChange={(e) => setRestingHr(e.target.value ? Number(e.target.value) : '')}
-                  className="w-full px-3 py-2 border border-ivory-300 rounded-lg focus:outline-none focus:ring-1 focus:ring-plum-700"
+                  className="w-full px-3 py-2 border border-parchment-300 rounded-lg focus:outline-none focus:ring-1 focus:ring-plum-700"
                 />
               </div>
               <div>
@@ -313,7 +313,7 @@ export const HealthMeasurementsPage: React.FC = () => {
                   step="0.5"
                   value={sleepHours}
                   onChange={(e) => setSleepHours(e.target.value ? Number(e.target.value) : '')}
-                  className="w-full px-3 py-2 border border-ivory-300 rounded-lg focus:outline-none focus:ring-1 focus:ring-plum-700"
+                  className="w-full px-3 py-2 border border-parchment-300 rounded-lg focus:outline-none focus:ring-1 focus:ring-plum-700"
                 />
               </div>
             </div>
@@ -329,7 +329,7 @@ export const HealthMeasurementsPage: React.FC = () => {
         </div>
 
         {/* Longitudinal Chart */}
-        <div className="lg:col-span-7 bg-white p-6 rounded-3xl border border-ivory-300 shadow-subtle space-y-4">
+        <div className="lg:col-span-7 bg-white p-6 rounded-[16px] border border-parchment-300 shadow-subtle space-y-4">
           <h2 className="font-serif font-bold text-lg text-plum-900 flex items-center gap-2">
             <Activity className="w-4 h-4 text-plum-800" />
             <span>Weight & Waist Circumference Trends</span>
@@ -356,14 +356,14 @@ export const HealthMeasurementsPage: React.FC = () => {
             </div>
           )}
 
-          <div className="p-3 bg-ivory-50 rounded-xl text-[11px] text-slate-500 leading-relaxed">
+          <div className="p-3 bg-parchment-50 rounded-xl text-[11px] text-slate-500 leading-relaxed">
             <strong>Clinical Safety Note:</strong> Body Mass Index (BMI) and weight measurements are physiological context indicators, not standalone diagnostic tests for PCOS/PMOS.
           </div>
         </div>
       </div>
 
       {/* History Table */}
-      <div className="bg-white p-6 sm:p-8 rounded-3xl border border-ivory-300 shadow-subtle space-y-4">
+      <div className="bg-white p-6 sm:p-8 rounded-[16px] border border-parchment-300 shadow-subtle space-y-4">
         <h2 className="font-serif font-bold text-xl text-plum-900">
           Measurement Log History
         </h2>
@@ -372,7 +372,7 @@ export const HealthMeasurementsPage: React.FC = () => {
           <div className="overflow-x-auto">
             <table className="w-full text-xs text-left border-collapse">
               <thead>
-                <tr className="border-b border-ivory-200 text-slate-400 uppercase text-[10px] font-bold">
+                <tr className="border-b border-parchment-200 text-slate-400 uppercase text-[10px] font-bold">
                   <th className="py-3 px-3">Date</th>
                   <th className="py-3 px-3">Weight</th>
                   <th className="py-3 px-3">BMI</th>
@@ -382,9 +382,9 @@ export const HealthMeasurementsPage: React.FC = () => {
                   <th className="py-3 px-3 text-right">Action</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-ivory-200">
+              <tbody className="divide-y divide-parchment-200">
                 {measurements.map((m) => (
-                  <tr key={m.id} className="hover:bg-ivory-50/50">
+                  <tr key={m.id} className="hover:bg-parchment-50/50">
                     <td className="py-3 px-3 font-semibold text-plum-900">{m.date}</td>
                     <td className="py-3 px-3 font-medium text-slate-700">{m.weight_kg ? `${m.weight_kg} kg` : '—'}</td>
                     <td className="py-3 px-3 text-slate-600">{m.bmi ? `${m.bmi}` : '—'}</td>

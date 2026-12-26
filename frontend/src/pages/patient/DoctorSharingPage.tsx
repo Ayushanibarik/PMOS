@@ -63,7 +63,7 @@ export const DoctorSharingPage: React.FC = () => {
   return (
     <div className="space-y-8 text-left max-w-4xl mx-auto">
       {/* Header */}
-      <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 bg-white p-6 rounded-3xl border border-ivory-300 shadow-subtle">
+      <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 bg-white p-6 rounded-[16px] border border-parchment-300 shadow-subtle">
         <div>
           <h1 className="font-serif text-2xl font-bold text-plum-900">
             Doctor Sharing & Permissions
@@ -83,7 +83,7 @@ export const DoctorSharingPage: React.FC = () => {
       </div>
 
       {/* Permissions List */}
-      <div className="bg-white p-6 sm:p-8 rounded-3xl border border-ivory-300 shadow-subtle space-y-4">
+      <div className="bg-white p-6 sm:p-8 rounded-[16px] border border-parchment-300 shadow-subtle space-y-4">
         <h2 className="font-serif font-bold text-xl text-plum-900">
           Active Clinical Sharing Permissions
         </h2>
@@ -97,8 +97,8 @@ export const DoctorSharingPage: React.FC = () => {
                   key={p.id}
                   className={`p-4 rounded-2xl border text-xs flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 transition-colors ${
                     p.is_revoked || isExpired
-                      ? 'bg-ivory-50/50 border-ivory-200 text-slate-400 opacity-70'
-                      : 'bg-white border-ivory-300 text-slate-700 shadow-subtle'
+                      ? 'bg-parchment-50/50 border-parchment-200 text-slate-400 opacity-70'
+                      : 'bg-white border-parchment-300 text-slate-700 shadow-subtle'
                   }`}
                 >
                   <div className="space-y-1">
@@ -130,7 +130,7 @@ export const DoctorSharingPage: React.FC = () => {
                       <>
                         <button
                           onClick={() => copyToClipboard(p.access_code)}
-                          className="flex items-center gap-1 px-3 py-1.5 border border-ivory-300 rounded-lg text-xs font-semibold text-slate-600 hover:bg-ivory-100"
+                          className="flex items-center gap-1 px-3 py-1.5 border border-parchment-300 rounded-lg text-xs font-semibold text-slate-600 hover:bg-parchment-100"
                         >
                           <Copy className="w-3.5 h-3.5" />
                           <span>{copiedCode === p.access_code ? 'Copied!' : 'Copy Code'}</span>
@@ -156,7 +156,7 @@ export const DoctorSharingPage: React.FC = () => {
       </div>
 
       {/* Security & Access Protection Notice */}
-      <div className="bg-white p-6 rounded-3xl border border-ivory-300 shadow-subtle space-y-2 text-xs text-slate-600">
+      <div className="bg-white p-6 rounded-[16px] border border-parchment-300 shadow-subtle space-y-2 text-xs text-slate-600">
         <h3 className="font-serif font-bold text-sm text-plum-900 flex items-center gap-2">
           <ShieldCheck className="w-4 h-4 text-plum-800" />
           <span>Patient-Controlled Privacy Invariant</span>
@@ -169,8 +169,8 @@ export const DoctorSharingPage: React.FC = () => {
       {/* Invite Code Modal */}
       {showInviteModal && (
         <div className="fixed inset-0 bg-plum-950/40 backdrop-blur-sm flex items-center justify-center p-4 z-50">
-          <div className="bg-white rounded-2xl max-w-md w-full p-6 shadow-elevated border border-ivory-300 text-left">
-            <h3 className="font-serif font-bold text-lg text-plum-900 pb-3 border-b border-ivory-200 mb-4">
+          <div className="bg-white rounded-2xl max-w-md w-full p-6 shadow-elevated border border-parchment-300 text-left">
+            <h3 className="font-serif font-bold text-lg text-plum-900 pb-3 border-b border-parchment-200 mb-4">
               Generate Clinician Access Code
             </h3>
 
@@ -182,7 +182,7 @@ export const DoctorSharingPage: React.FC = () => {
                 <select
                   value={duration}
                   onChange={(e) => setDuration(Number(e.target.value))}
-                  className="w-full px-3 py-2 border border-ivory-300 rounded-lg focus:outline-none focus:ring-1 focus:ring-plum-700 bg-white"
+                  className="w-full px-3 py-2 border border-parchment-300 rounded-lg focus:outline-none focus:ring-1 focus:ring-plum-700 bg-white"
                 >
                   <option value={7}>7 Days (Single consultation)</option>
                   <option value={30}>30 Days (Follow-up review)</option>
@@ -197,7 +197,7 @@ export const DoctorSharingPage: React.FC = () => {
                 <select
                   value={scope}
                   onChange={(e) => setScope(e.target.value)}
-                  className="w-full px-3 py-2 border border-ivory-300 rounded-lg focus:outline-none focus:ring-1 focus:ring-plum-700 bg-white"
+                  className="w-full px-3 py-2 border border-parchment-300 rounded-lg focus:outline-none focus:ring-1 focus:ring-plum-700 bg-white"
                 >
                   <option value="full">Full Health History (Cycles, Symptoms, Labs, Measurements)</option>
                   <option value="cycles_only">Cycles Only</option>
@@ -215,7 +215,7 @@ export const DoctorSharingPage: React.FC = () => {
                   value={clinicianEmail}
                   onChange={(e) => setClinicianEmail(e.target.value)}
                   placeholder="doctor@hospital.org"
-                  className="w-full px-3 py-2 border border-ivory-300 rounded-lg focus:outline-none focus:ring-1 focus:ring-plum-700"
+                  className="w-full px-3 py-2 border border-parchment-300 rounded-lg focus:outline-none focus:ring-1 focus:ring-plum-700"
                 />
               </div>
 
@@ -223,7 +223,7 @@ export const DoctorSharingPage: React.FC = () => {
                 <button
                   type="button"
                   onClick={() => setShowInviteModal(false)}
-                  className="px-4 py-2 border border-ivory-300 rounded-lg font-semibold text-slate-600 hover:bg-ivory-100"
+                  className="px-4 py-2 border border-parchment-300 rounded-lg font-semibold text-slate-600 hover:bg-parchment-100"
                 >
                   Cancel
                 </button>

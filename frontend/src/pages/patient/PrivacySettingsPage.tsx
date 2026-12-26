@@ -85,7 +85,7 @@ export const PrivacySettingsPage: React.FC = () => {
   return (
     <div className="space-y-8 text-left max-w-4xl mx-auto">
       {/* Header */}
-      <div className="bg-white p-6 rounded-3xl border border-ivory-300 shadow-subtle space-y-1">
+      <div className="bg-white p-6 rounded-[16px] border border-parchment-300 shadow-subtle space-y-1">
         <h1 className="font-serif text-2xl font-bold text-plum-900">
           Privacy, Consent & Data Governance
         </h1>
@@ -102,7 +102,7 @@ export const PrivacySettingsPage: React.FC = () => {
       )}
 
       {/* Consent Toggles */}
-      <div className="bg-white p-6 sm:p-8 rounded-3xl border border-ivory-300 shadow-subtle space-y-6 text-xs">
+      <div className="bg-white p-6 sm:p-8 rounded-[16px] border border-parchment-300 shadow-subtle space-y-6 text-xs">
         <div>
           <h2 className="font-serif font-bold text-lg text-plum-900">
             Granular Consent Preferences
@@ -113,7 +113,7 @@ export const PrivacySettingsPage: React.FC = () => {
         </div>
 
         <div className="space-y-4">
-          <div className="p-4 bg-ivory-50 rounded-2xl border border-ivory-200 flex justify-between items-center">
+          <div className="p-4 bg-parchment-50 rounded-2xl border border-parchment-200 flex justify-between items-center">
             <div className="space-y-0.5">
               <span className="font-bold text-plum-900 block">Core Service Delivery</span>
               <span className="text-[11px] text-slate-500">Required to store and display your personal menstrual cycles, symptoms, and measurements.</span>
@@ -123,7 +123,7 @@ export const PrivacySettingsPage: React.FC = () => {
             </span>
           </div>
 
-          <div className="p-4 bg-white rounded-2xl border border-ivory-300 flex justify-between items-center">
+          <div className="p-4 bg-white rounded-2xl border border-parchment-300 flex justify-between items-center">
             <div className="space-y-0.5">
               <span className="font-bold text-plum-900 block">De-Identified Research Participation</span>
               <span className="text-[11px] text-slate-500">Allow anonymized, aggregated cycle parameters to contribute to female reproductive health science.</span>
@@ -136,7 +136,7 @@ export const PrivacySettingsPage: React.FC = () => {
             />
           </div>
 
-          <div className="p-4 bg-white rounded-2xl border border-ivory-300 flex justify-between items-center">
+          <div className="p-4 bg-white rounded-2xl border border-parchment-300 flex justify-between items-center">
             <div className="space-y-0.5">
               <span className="font-bold text-plum-900 block">Privacy-Safe Product Analytics</span>
               <span className="text-[11px] text-slate-500">Help improve platform navigation and performance. Health details are never included.</span>
@@ -149,7 +149,7 @@ export const PrivacySettingsPage: React.FC = () => {
             />
           </div>
 
-          <div className="p-4 bg-white rounded-2xl border border-ivory-300 flex justify-between items-center">
+          <div className="p-4 bg-white rounded-2xl border border-parchment-300 flex justify-between items-center">
             <div className="space-y-0.5">
               <span className="font-bold text-plum-900 block">Cycle & Log Reminders</span>
               <span className="text-[11px] text-slate-500">Receive gentle, neutral notifications to log dates as your cycle arrives.</span>
@@ -172,7 +172,7 @@ export const PrivacySettingsPage: React.FC = () => {
       </div>
 
       {/* Data Subject Rights (Portability & Erasure) */}
-      <div className="bg-white p-6 sm:p-8 rounded-3xl border border-ivory-300 shadow-subtle space-y-4 text-xs">
+      <div className="bg-white p-6 sm:p-8 rounded-[16px] border border-parchment-300 shadow-subtle space-y-4 text-xs">
         <div>
           <h2 className="font-serif font-bold text-lg text-plum-900">
             Data Principal Rights (DPDP Act 2023)
@@ -183,7 +183,7 @@ export const PrivacySettingsPage: React.FC = () => {
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
-          <div className="p-4 bg-ivory-50 rounded-2xl border border-ivory-200 space-y-2 flex flex-col justify-between">
+          <div className="p-4 bg-parchment-50 rounded-2xl border border-parchment-200 space-y-2 flex flex-col justify-between">
             <div className="space-y-1">
               <span className="font-bold text-plum-900 block">Machine-Readable Data Portability</span>
               <p className="text-[11px] text-slate-500 leading-relaxed">
@@ -192,7 +192,7 @@ export const PrivacySettingsPage: React.FC = () => {
             </div>
             <button
               onClick={handleExportJson}
-              className="flex items-center justify-center gap-1.5 px-4 py-2 bg-white hover:bg-ivory-100 border border-ivory-300 text-slate-700 rounded-xl font-semibold transition-colors w-fit"
+              className="flex items-center justify-center gap-1.5 px-4 py-2 bg-white hover:bg-parchment-100 border border-parchment-300 text-slate-700 rounded-xl font-semibold transition-colors w-fit"
             >
               <Download className="w-3.5 h-3.5 text-plum-800" />
               <span>Export Complete JSON</span>
@@ -220,7 +220,7 @@ export const PrivacySettingsPage: React.FC = () => {
       {/* Delete Confirmation Modal */}
       {showDeleteModal && (
         <div className="fixed inset-0 bg-plum-950/50 backdrop-blur-sm flex items-center justify-center p-4 z-50">
-          <div className="bg-white rounded-2xl max-w-md w-full p-6 shadow-elevated border border-ivory-300 space-y-4 text-xs">
+          <div className="bg-white rounded-2xl max-w-md w-full p-6 shadow-elevated border border-parchment-300 space-y-4 text-xs">
             <div className="flex items-center gap-2 text-rose-600 font-bold text-base">
               <AlertTriangle className="w-5 h-5 flex-shrink-0" />
               <span>Confirm Account Erasure</span>
@@ -234,7 +234,7 @@ export const PrivacySettingsPage: React.FC = () => {
               <button
                 type="button"
                 onClick={() => setShowDeleteModal(false)}
-                className="px-4 py-2 border border-ivory-300 rounded-lg font-semibold text-slate-600 hover:bg-ivory-100"
+                className="px-4 py-2 border border-parchment-300 rounded-lg font-semibold text-slate-600 hover:bg-parchment-100"
               >
                 Cancel
               </button>

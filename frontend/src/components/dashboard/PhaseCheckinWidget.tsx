@@ -1,115 +1,101 @@
 import React, { useEffect, useState } from 'react'
-import { Calendar, CheckCircle2, ChevronRight, X, Clock } from 'lucide-react'
+import { X } from 'lucide-react'
 import { api } from '../../services/api'
 import { PhaseCheckpoint } from '../../types'
+import { useToast } from '../common/ToastProvider'
 
 interface Props {
   onQuickLogSuccess?: () => void
 }
 
 export const PhaseCheckinWidget: React.FC<Props> = ({ onQuickLogSuccess }) => {
+  const { notify } = useToast()
   const [checkpoint, setCheckpoint] = useState<PhaseCheckpoint | null>(null)
   const [loading, setLoading] = useState(true)
-  const [isDismissed, setIsDismissed] = useState(false)
+  const [dismissed, setDismissed] = useState(false)
   const [loggingCode, setLoggingCode] = useState<string | null>(null)
 
-  const loadCheckpoint = async () => {
-    try {
-      const data = await api.getCurrentCheckpoint()
-      setCheckpoint(data)
-    } catch (err) {
-      console.warn('Could not load phase checkpoint:', err)
-    } finally {
-      setLoading(false)
-    }
-  }
-
   useEffect(() => {
-    loadCheckpoint()
+    const fetchCheckpoint = async () => {
+      try {
+        const res = await api.getCurrentCheckpoint()
+        setCheckpoint(res)
+      } catch (err) {
+        console.warn('Could not load phase checkpoint:', err)
+      } finally {
+        setLoading(false)
+      }
+    }
+    fetchCheckpoint()
   }, [])
 
-  if (loading || !checkpoint || !checkpoint.checkpoint_active || isDismissed) {
-    return null
-  }
-
-  const handleQuickLog = async (code: string) => {
-    setLoggingCode(code)
+  const handleQuickLog = async (symptomCode: string) => {
+    setLoggingCode(symptomCode)
+    const label = symptomCode.replace(/_/g, ' ').replace(/\b\w/g, (c) => c.toUpperCase())
     try {
-      const today = new Date().toISOString().split('T')[0]
       await api.createSymptom({
-        symptom_code: code,
-        symptom_name: code.replace(/_/g, ' ').replace(/\b\w/g, c => c.toUpperCase()),
-        category: checkpoint.checkpoint_type === 'luteal_phase' ? 'wellbeing' : 'menstrual',
+        symptom_code: symptomCode,
+        symptom_name: label,
+        category: 'general',
+        date: new Date().toISOString().split('T')[0],
         severity: 3,
-        date: today,
-        phase_checkpoint: checkpoint.checkpoint_type,
-        notes: `Quick-logged from ${checkpoint.checkpoint_title}`
+        notes: `Logged via ${checkpoint?.estimated_phase || 'cycle'} check-in`,
       })
-      alert('Symptom logged to your journal!')
+      notify(`${label} added to your journal.`, 'success')
       if (onQuickLogSuccess) onQuickLogSuccess()
-      setIsDismissed(true)
     } catch (err: any) {
-      alert(`Could not log: ${err.message}`)
+      notify(`Could not log symptom: ${err.message}`, 'error')
     } finally {
       setLoggingCode(null)
     }
   }
 
+  if (loading || dismissed || !checkpoint) return null
+
   return (
-    <div className="bg-gradient-to-r from-plum-900 via-plum-800 to-plum-950 text-white rounded-2xl p-5 shadow-lg mb-6 relative overflow-hidden animate-fade-in border border-plum-700/50">
-      <button
-        onClick={() => setIsDismissed(true)}
-        className="absolute top-4 right-4 p-1.5 text-plum-300 hover:text-white rounded-lg hover:bg-white/10 transition"
-        title="Skip Check-in"
-      >
-        <X className="w-4 h-4" />
-      </button>
-
-      <div className="flex items-center gap-2 mb-2">
-        <span className="px-2.5 py-0.5 text-[10px] font-bold tracking-wider uppercase bg-rose-500/30 text-rose-200 border border-rose-400/30 rounded-full flex items-center gap-1">
-          <Clock className="w-3 h-3" />
-          Day {checkpoint.current_cycle_day || '—'} Active Checkpoint
-        </span>
-        <span className="text-xs text-plum-300 font-medium">3-Checkpoint Micro-Logging</span>
-      </div>
-
-      <h3 className="text-base font-bold text-white mb-1">
-        {checkpoint.checkpoint_title}
-      </h3>
-      <p className="text-xs text-lavender-100 mb-4 max-w-xl">
-        {checkpoint.checkpoint_prompt}
-      </p>
-
-      {/* Suggested Quick Log Tags */}
-      {checkpoint.suggested_symptom_codes.length > 0 && (
-        <div className="mb-3">
-          <span className="text-[11px] text-plum-300 block mb-1.5">One-tap quick observation:</span>
-          <div className="flex flex-wrap gap-2">
-            {checkpoint.suggested_symptom_codes.map((code) => (
-              <button
-                key={code}
-                onClick={() => handleQuickLog(code)}
-                disabled={loggingCode !== null}
-                className="px-3 py-1.5 bg-white/10 hover:bg-white/20 text-xs font-medium rounded-xl border border-white/15 transition flex items-center gap-1.5 disabled:opacity-50"
-              >
-                <CheckCircle2 className="w-3 h-3 text-rose-300" />
-                {code.replace(/_/g, ' ').replace(/\b\w/g, c => c.toUpperCase())}
-              </button>
-            ))}
-          </div>
+    <section className="bg-cypress-700 text-white rounded-[16px] p-6 space-y-4">
+      <div className="flex items-start justify-between gap-3">
+        <div className="space-y-1">
+          <p className="text-[11px] font-semibold uppercase tracking-[0.09em] text-cypress-200">
+            {(checkpoint.estimated_phase || 'cycle').replace(/_/g, ' ')} check-in
+          </p>
+          <h3 className="font-serif text-[20px] font-medium text-white leading-snug">
+            {checkpoint.checkpoint_title || 'How are you feeling today?'}
+          </h3>
         </div>
-      )}
-
-      <div className="flex items-center justify-between border-t border-white/10 pt-3 text-[11px] text-plum-300">
-        <span>{checkpoint.disclaimer}</span>
         <button
-          onClick={() => setIsDismissed(true)}
-          className="text-white hover:underline shrink-0 pl-2 font-medium"
+          type="button"
+          onClick={() => setDismissed(true)}
+          aria-label="Dismiss check-in"
+          className="text-cypress-200 hover:text-white p-1 rounded-[6px] transition-colors shrink-0"
         >
-          Skip today
+          <X className="w-4 h-4" />
         </button>
       </div>
-    </div>
+
+      {checkpoint.checkpoint_prompt && (
+        <p className="text-[13px] text-cypress-100 leading-relaxed">
+          {checkpoint.checkpoint_prompt}
+        </p>
+      )}
+
+      {checkpoint.suggested_symptom_codes && checkpoint.suggested_symptom_codes.length > 0 && (
+        <div className="flex flex-wrap gap-2">
+          {checkpoint.suggested_symptom_codes.map((code) => (
+            <button
+              key={code}
+              type="button"
+              disabled={loggingCode !== null}
+              onClick={() => handleQuickLog(code)}
+              className="px-3 py-1.5 rounded-full bg-cypress-600 hover:bg-cypress-500 border border-cypress-500 text-[12.5px] font-medium text-white transition-colors disabled:opacity-50"
+            >
+              {loggingCode === code
+                ? 'Saving...'
+                : code.replace(/_/g, ' ').replace(/\b\w/g, (c) => c.toUpperCase())}
+            </button>
+          ))}
+        </div>
+      )}
+    </section>
   )
 }
-

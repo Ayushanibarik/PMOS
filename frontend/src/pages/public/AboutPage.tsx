@@ -20,7 +20,7 @@ export const AboutPage: React.FC = () => {
       </div>
 
       <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-        <div className="bg-white p-6 rounded-2xl border border-ivory-300 shadow-subtle space-y-3">
+        <div className="bg-white p-6 rounded-2xl border border-parchment-300 shadow-subtle space-y-3">
           <div className="w-10 h-10 rounded-xl bg-plum-50 text-plum-800 flex items-center justify-center">
             <Stethoscope className="w-5 h-5" />
           </div>
@@ -31,7 +31,7 @@ export const AboutPage: React.FC = () => {
           </p>
         </div>
 
-        <div className="bg-white p-6 rounded-2xl border border-ivory-300 shadow-subtle space-y-3">
+        <div className="bg-white p-6 rounded-2xl border border-parchment-300 shadow-subtle space-y-3">
           <div className="w-10 h-10 rounded-xl bg-sage-50 text-sage-700 flex items-center justify-center">
             <ShieldCheck className="w-5 h-5" />
           </div>
@@ -42,7 +42,7 @@ export const AboutPage: React.FC = () => {
           </p>
         </div>
 
-        <div className="bg-white p-6 rounded-2xl border border-ivory-300 shadow-subtle space-y-3">
+        <div className="bg-white p-6 rounded-2xl border border-parchment-300 shadow-subtle space-y-3">
           <div className="w-10 h-10 rounded-xl bg-rose-50 text-rose-700 flex items-center justify-center">
             <Users className="w-5 h-5" />
           </div>
@@ -54,7 +54,7 @@ export const AboutPage: React.FC = () => {
         </div>
       </div>
 
-      <div className="bg-white p-8 rounded-3xl border border-ivory-300 space-y-4">
+      <div className="bg-white p-8 rounded-[16px] border border-parchment-300 space-y-4">
         <h2 className="font-serif font-bold text-xl text-plum-900">
           Our Non-Diagnostic Commitment
         </h2>

@@ -19,13 +19,13 @@ export const EducationPage: React.FC = () => {
       </div>
 
       {/* Phases of the Cycle */}
-      <div className="bg-white p-6 sm:p-8 rounded-3xl border border-ivory-300 shadow-subtle space-y-6">
+      <div className="bg-white p-6 sm:p-8 rounded-[16px] border border-parchment-300 shadow-subtle space-y-6">
         <h2 className="font-serif font-bold text-xl text-plum-900">
           The Four Phases of the Ovarian & Menstrual Cycle
         </h2>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
-          <div className="p-4 bg-ivory-50 rounded-xl border border-ivory-200 space-y-2">
+          <div className="p-4 bg-parchment-50 rounded-xl border border-parchment-200 space-y-2">
             <div className="font-bold text-sm text-plum-900">1. Menstrual Phase (Days 1–5)</div>
             <p className="text-slate-600 leading-relaxed">
               Estrogen and progesterone drop if fertilization did not occur, triggering the shedding
@@ -33,7 +33,7 @@ export const EducationPage: React.FC = () => {
             </p>
           </div>
 
-          <div className="p-4 bg-ivory-50 rounded-xl border border-ivory-200 space-y-2">
+          <div className="p-4 bg-parchment-50 rounded-xl border border-parchment-200 space-y-2">
             <div className="font-bold text-sm text-plum-900">2. Follicular Phase (Days 1–14)</div>
             <p className="text-slate-600 leading-relaxed">
               Follicle Stimulating Hormone (FSH) promotes follicle development in the ovaries.
@@ -41,7 +41,7 @@ export const EducationPage: React.FC = () => {
             </p>
           </div>
 
-          <div className="p-4 bg-ivory-50 rounded-xl border border-ivory-200 space-y-2">
+          <div className="p-4 bg-parchment-50 rounded-xl border border-parchment-200 space-y-2">
             <div className="font-bold text-sm text-plum-900">3. Ovulatory Phase (Around Day 14)</div>
             <p className="text-slate-600 leading-relaxed">
               A surge in Luteinizing Hormone (LH) triggers the release of a mature ovum from the dominant follicle.
@@ -49,7 +49,7 @@ export const EducationPage: React.FC = () => {
             </p>
           </div>
 
-          <div className="p-4 bg-ivory-50 rounded-xl border border-ivory-200 space-y-2">
+          <div className="p-4 bg-parchment-50 rounded-xl border border-parchment-200 space-y-2">
             <div className="font-bold text-sm text-plum-900">4. Luteal Phase (Days 15–28)</div>
             <p className="text-slate-600 leading-relaxed">
               The ruptured follicle transforms into the corpus luteum, secreting progesterone to support
@@ -60,7 +60,7 @@ export const EducationPage: React.FC = () => {
       </div>
 
       {/* When to consult a doctor */}
-      <div className="bg-white p-6 sm:p-8 rounded-3xl border border-ivory-300 shadow-subtle space-y-4">
+      <div className="bg-white p-6 sm:p-8 rounded-[16px] border border-parchment-300 shadow-subtle space-y-4">
         <h2 className="font-serif font-bold text-xl text-plum-900 flex items-center gap-2">
           <HelpCircle className="w-5 h-5 text-rose-600" />
           <span>Recommended Questions for Your Healthcare Provider</span>

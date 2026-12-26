@@ -53,18 +53,18 @@ export const UnifiedTimelinePage: React.FC = () => {
       case 'measurement':
         return 'bg-sage-50 text-sage-700 border-sage-200'
       case 'lab_result':
-        return 'bg-ivory-100 text-slate-700 border-ivory-300'
+        return 'bg-parchment-100 text-slate-700 border-parchment-300'
       case 'clinician_note':
         return 'bg-sage-100 text-sage-800 border-sage-300'
       default:
-        return 'bg-ivory-50 text-slate-600 border-ivory-200'
+        return 'bg-parchment-50 text-slate-600 border-parchment-200'
     }
   }
 
   return (
     <div className="space-y-8 text-left max-w-4xl mx-auto">
       {/* Header */}
-      <div className="bg-white p-6 rounded-3xl border border-ivory-300 shadow-subtle space-y-1">
+      <div className="bg-white p-6 rounded-[16px] border border-parchment-300 shadow-subtle space-y-1">
         <h1 className="font-serif text-2xl font-bold text-plum-900">
           Unified Longitudinal Health Timeline
         </h1>
@@ -92,7 +92,7 @@ export const UnifiedTimelinePage: React.FC = () => {
             className={`px-3 py-1.5 rounded-xl text-xs font-semibold border transition-colors ${
               filter === btn.key
                 ? 'bg-plum-800 text-white border-plum-800 shadow-subtle'
-                : 'bg-white text-slate-600 border-ivory-300 hover:bg-ivory-50'
+                : 'bg-white text-slate-600 border-parchment-300 hover:bg-parchment-50'
             }`}
           >
             {btn.label}
@@ -115,7 +115,7 @@ export const UnifiedTimelinePage: React.FC = () => {
               </div>
 
               {/* Card */}
-              <div className="bg-white p-5 rounded-2xl border border-ivory-300 shadow-subtle space-y-2 hover:border-plum-200 transition-colors">
+              <div className="bg-white p-5 rounded-2xl border border-parchment-300 shadow-subtle space-y-2 hover:border-plum-200 transition-colors">
                 <div className="flex justify-between items-center text-xs">
                   <span className={`px-2 py-0.5 rounded-md text-[10px] font-bold border uppercase tracking-wider ${getBadgeColor(item.type)}`}>
                     {item.type.replace('_', ' ')}
@@ -135,7 +135,7 @@ export const UnifiedTimelinePage: React.FC = () => {
                 </p>
 
                 {item.metadata?.notes && (
-                  <div className="text-[11px] text-slate-400 italic pt-1 border-t border-ivory-200">
+                  <div className="text-[11px] text-slate-400 italic pt-1 border-t border-parchment-200">
                     "{item.metadata.notes}"
                   </div>
                 )}
@@ -144,7 +144,7 @@ export const UnifiedTimelinePage: React.FC = () => {
           ))}
         </div>
       ) : (
-        <div className="bg-white p-12 rounded-3xl border border-ivory-300 text-center text-xs text-slate-400">
+        <div className="bg-white p-12 rounded-[16px] border border-parchment-300 text-center text-xs text-slate-400">
           No timeline events match the selected category filter.
         </div>
       )}

@@ -20,7 +20,7 @@ export const PcosPmosInfoPage: React.FC = () => {
       </div>
 
       {/* Nomenclature Clarification Banner */}
-      <div className="bg-white p-6 sm:p-8 rounded-3xl border border-ivory-300 shadow-subtle space-y-4">
+      <div className="bg-white p-6 sm:p-8 rounded-[16px] border border-parchment-300 shadow-subtle space-y-4">
         <h2 className="font-serif font-bold text-xl text-plum-900">
           One Spectrum: Are PCOD, PCOS, and PMOS Different Diseases?
         </h2>
@@ -28,13 +28,13 @@ export const PcosPmosInfoPage: React.FC = () => {
           <strong>No.</strong> They represent the same underlying endocrine and metabolic spectrum.
         </p>
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4 pt-2">
-          <div className="bg-ivory-50 p-4 rounded-xl border border-ivory-200 text-xs space-y-1.5">
+          <div className="bg-parchment-50 p-4 rounded-xl border border-parchment-200 text-xs space-y-1.5">
             <div className="font-bold text-plum-900">PCOD (Polycystic Ovarian Disease)</div>
             <div className="text-slate-500">
               Commonly used in India and South Asia as a legacy lay term. Clinically, it is not a separate disease from PCOS.
             </div>
           </div>
-          <div className="bg-ivory-50 p-4 rounded-xl border border-ivory-200 text-xs space-y-1.5">
+          <div className="bg-parchment-50 p-4 rounded-xl border border-parchment-200 text-xs space-y-1.5">
             <div className="font-bold text-plum-900">PCOS (Polycystic Ovary Syndrome)</div>
             <div className="text-slate-500">
               The formal international clinical term established since the 1990 NIH and 2003 Rotterdam consensus criteria.
@@ -50,7 +50,7 @@ export const PcosPmosInfoPage: React.FC = () => {
       </div>
 
       {/* The 2023 International Guideline Rotterdam Criteria */}
-      <div className="bg-white p-6 sm:p-8 rounded-3xl border border-ivory-300 shadow-subtle space-y-5">
+      <div className="bg-white p-6 sm:p-8 rounded-[16px] border border-parchment-300 shadow-subtle space-y-5">
         <h2 className="font-serif font-bold text-xl text-plum-900">
           How PCOS / PMOS Is Clinically Evaluated
         </h2>
@@ -59,7 +59,7 @@ export const PcosPmosInfoPage: React.FC = () => {
         </p>
 
         <div className="space-y-3 text-xs sm:text-sm">
-          <div className="flex items-start gap-3 p-3 bg-ivory-50 rounded-xl border border-ivory-200">
+          <div className="flex items-start gap-3 p-3 bg-parchment-50 rounded-xl border border-parchment-200">
             <CheckCircle2 className="w-4 h-4 text-plum-800 flex-shrink-0 mt-0.5" />
             <div>
               <strong className="text-plum-900 block">1. Ovulatory Dysfunction (Oligo- or Anovulation)</strong>
@@ -69,7 +69,7 @@ export const PcosPmosInfoPage: React.FC = () => {
             </div>
           </div>
 
-          <div className="flex items-start gap-3 p-3 bg-ivory-50 rounded-xl border border-ivory-200">
+          <div className="flex items-start gap-3 p-3 bg-parchment-50 rounded-xl border border-parchment-200">
             <CheckCircle2 className="w-4 h-4 text-plum-800 flex-shrink-0 mt-0.5" />
             <div>
               <strong className="text-plum-900 block">2. Clinical and/or Biochemical Hyperandrogenism</strong>
@@ -80,7 +80,7 @@ export const PcosPmosInfoPage: React.FC = () => {
             </div>
           </div>
 
-          <div className="flex items-start gap-3 p-3 bg-ivory-50 rounded-xl border border-ivory-200">
+          <div className="flex items-start gap-3 p-3 bg-parchment-50 rounded-xl border border-parchment-200">
             <CheckCircle2 className="w-4 h-4 text-plum-800 flex-shrink-0 mt-0.5" />
             <div>
               <strong className="text-plum-900 block">3. Polycystic Ovarian Morphology on Ultrasound (or elevated AMH in adults)</strong>
@@ -105,7 +105,7 @@ export const PcosPmosInfoPage: React.FC = () => {
       </div>
 
       {/* Adolescent Specific Guidance */}
-      <div className="bg-white p-6 sm:p-8 rounded-3xl border border-ivory-300 shadow-subtle space-y-4">
+      <div className="bg-white p-6 sm:p-8 rounded-[16px] border border-parchment-300 shadow-subtle space-y-4">
         <h2 className="font-serif font-bold text-xl text-plum-900">
           Adolescent Safety Framework
         </h2>

@@ -1,6 +1,7 @@
 import React, { useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
-import { Heart, Lock, Mail, User, ArrowRight, ShieldCheck } from 'lucide-react'
+import { ArrowRight } from 'lucide-react'
+import { BrandMark } from '../../components/common/BrandMark'
 import { api } from '../../services/api'
 
 interface RegisterPageProps {
@@ -21,7 +22,7 @@ export const RegisterPage: React.FC<RegisterPageProps> = ({ onRegisterSuccess })
   const handleRegister = async (e: React.FormEvent) => {
     e.preventDefault()
     if (!consentService) {
-      setError('You must accept the service delivery consent to create an account.')
+      setError('Please accept the data processing consent to continue.')
       return
     }
 
@@ -34,7 +35,7 @@ export const RegisterPage: React.FC<RegisterPageProps> = ({ onRegisterSuccess })
         email,
         password,
         role,
-        age_confirmed: ageConfirmed
+        age_confirmed: ageConfirmed,
       })
       localStorage.setItem('cycleaware_token', res.access_token)
       localStorage.setItem('cycleaware_user', JSON.stringify(res))
@@ -46,150 +47,139 @@ export const RegisterPage: React.FC<RegisterPageProps> = ({ onRegisterSuccess })
         navigate('/onboarding')
       }
     } catch (err: any) {
-      setError(err.message || 'Registration failed. Please check inputs.')
+      setError(err.message || 'Registration failed. Please check your details.')
     } finally {
       setLoading(false)
     }
   }
 
   return (
-    <div className="min-h-[85vh] flex items-center justify-center py-12 px-4 sm:px-6 lg:px-8">
-      <div className="max-w-md w-full bg-white p-8 rounded-3xl border border-ivory-300 shadow-elevated space-y-6 text-left">
-        <div className="text-center space-y-2">
-          <div className="inline-flex items-center justify-center w-12 h-12 rounded-2xl bg-plum-800 text-ivory-100 shadow-subtle mb-1">
-            <Heart className="w-6 h-6 text-rose-300 fill-rose-300/30" />
-          </div>
-          <h2 className="font-serif text-2xl font-bold text-plum-900">
-            Create Your Health Profile
-          </h2>
-          <p className="text-xs text-slate-500">
-            Begin maintaining your confidential hormonal health record
+    <div className="min-h-[82vh] flex items-center justify-center py-12 px-4 sm:px-6">
+      <div className="max-w-md w-full bg-white p-8 sm:p-10 rounded-[16px] border border-parchment-300 shadow-surface space-y-6">
+        <div className="space-y-2">
+          <BrandMark variant="compact" />
+          <h1 className="font-serif text-[28px] font-medium text-parchment-900 pt-2">
+            Create your record
+          </h1>
+          <p className="text-[14px] text-parchment-600">
+            Start a confidential longitudinal record for your menstrual health.
           </p>
         </div>
 
         {error && (
-          <div className="p-3 bg-rose-50 border border-rose-200 text-rose-700 text-xs rounded-xl">
+          <div className="p-3 bg-brick-50 border border-brick-200 text-brick-700 text-[13px] rounded-[8px]">
             {error}
           </div>
         )}
 
         <form onSubmit={handleRegister} className="space-y-4">
           <div>
-            <label className="block text-xs font-semibold text-slate-700 mb-1">
-              Full Name or Display Name
+            <label htmlFor="reg-name" className="block text-[12.5px] font-semibold text-parchment-800 mb-1.5">
+              Full or preferred name
             </label>
-            <div className="relative">
-              <User className="w-4 h-4 text-slate-400 absolute left-3 top-3" />
-              <input
-                type="text"
-                required
-                value={fullName}
-                onChange={(e) => setFullName(e.target.value)}
-                placeholder="Aanya Sharma"
-                className="w-full text-xs pl-9 pr-3 py-2.5 border border-ivory-300 rounded-xl focus:outline-none focus:ring-1 focus:ring-plum-700"
-              />
-            </div>
+            <input
+              id="reg-name"
+              type="text"
+              required
+              value={fullName}
+              onChange={(e) => setFullName(e.target.value)}
+              placeholder="Aanya Sharma"
+              className="w-full min-h-[42px] text-[14px] px-3.5 py-2.5 border border-parchment-400 rounded-[8px] bg-parchment-50"
+            />
           </div>
 
           <div>
-            <label className="block text-xs font-semibold text-slate-700 mb-1">
-              Email Address
+            <label htmlFor="reg-email" className="block text-[12.5px] font-semibold text-parchment-800 mb-1.5">
+              Email address
             </label>
-            <div className="relative">
-              <Mail className="w-4 h-4 text-slate-400 absolute left-3 top-3" />
-              <input
-                type="email"
-                required
-                value={email}
-                onChange={(e) => setEmail(e.target.value)}
-                placeholder="you@domain.com"
-                className="w-full text-xs pl-9 pr-3 py-2.5 border border-ivory-300 rounded-xl focus:outline-none focus:ring-1 focus:ring-plum-700"
-              />
-            </div>
+            <input
+              id="reg-email"
+              type="email"
+              required
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
+              placeholder="you@example.com"
+              className="w-full min-h-[42px] text-[14px] px-3.5 py-2.5 border border-parchment-400 rounded-[8px] bg-parchment-50"
+            />
           </div>
 
           <div>
-            <label className="block text-xs font-semibold text-slate-700 mb-1">
-              Password (Min 8 Characters)
+            <label htmlFor="reg-password" className="block text-[12.5px] font-semibold text-parchment-800 mb-1.5">
+              Password (minimum 8 characters)
             </label>
-            <div className="relative">
-              <Lock className="w-4 h-4 text-slate-400 absolute left-3 top-3" />
-              <input
-                type="password"
-                required
-                minLength={8}
-                value={password}
-                onChange={(e) => setPassword(e.target.value)}
-                placeholder="••••••••••••"
-                className="w-full text-xs pl-9 pr-3 py-2.5 border border-ivory-300 rounded-xl focus:outline-none focus:ring-1 focus:ring-plum-700"
-              />
-            </div>
+            <input
+              id="reg-password"
+              type="password"
+              required
+              minLength={8}
+              value={password}
+              onChange={(e) => setPassword(e.target.value)}
+              placeholder="Create a strong password"
+              className="w-full min-h-[42px] text-[14px] px-3.5 py-2.5 border border-parchment-400 rounded-[8px] bg-parchment-50"
+            />
           </div>
 
           <div>
-            <label className="block text-xs font-semibold text-slate-700 mb-1">
-              Account Role
+            <label htmlFor="reg-role" className="block text-[12.5px] font-semibold text-parchment-800 mb-1.5">
+              Account type
             </label>
             <select
+              id="reg-role"
               value={role}
               onChange={(e) => setRole(e.target.value)}
-              className="w-full text-xs px-3 py-2.5 border border-ivory-300 rounded-xl focus:outline-none focus:ring-1 focus:ring-plum-700 bg-white"
+              className="w-full min-h-[42px] text-[14px] px-3.5 py-2.5 border border-parchment-400 rounded-[8px] bg-white"
             >
-              <option value="patient">Patient / Individual User</option>
-              <option value="clinician">Healthcare Professional / Clinician</option>
+              <option value="patient">Patient / Individual</option>
+              <option value="clinician">Healthcare Professional</option>
             </select>
           </div>
 
-          {/* Age & Consent Checkboxes */}
-          <div className="space-y-2.5 pt-2 border-t border-ivory-200 text-xs text-slate-600">
-            <div className="flex items-start gap-2">
+          <div className="space-y-3 pt-3 border-t border-parchment-200 text-[12.5px] text-parchment-700">
+            <label className="flex items-start gap-2.5 cursor-pointer leading-snug">
               <input
                 type="checkbox"
-                id="age-check"
                 checked={ageConfirmed}
                 onChange={(e) => setAgeConfirmed(e.target.checked)}
-                className="mt-0.5 rounded text-plum-800 focus:ring-plum-700"
+                className="mt-0.5 w-4 h-4 rounded accent-cypress-600 shrink-0"
               />
-              <label htmlFor="age-check" className="text-[11px] leading-tight">
-                I confirm I am 18 years of age or older (Users under 18 receive tailored pubertal educational guidance without automated adult risk scores).
-              </label>
-            </div>
+              <span>
+                I confirm I am 18 or older. Users under 18 receive age-appropriate educational guidance without adult risk screening.
+              </span>
+            </label>
 
-            <div className="flex items-start gap-2">
+            <label className="flex items-start gap-2.5 cursor-pointer leading-snug">
               <input
                 type="checkbox"
-                id="consent-check"
                 required
                 checked={consentService}
                 onChange={(e) => setConsentService(e.target.checked)}
-                className="mt-0.5 rounded text-plum-800 focus:ring-plum-700"
+                className="mt-0.5 w-4 h-4 rounded accent-cypress-600 shrink-0"
               />
-              <label htmlFor="consent-check" className="text-[11px] leading-tight">
-                I consent to the processing of my health tracking data to provide the CycleAware service under the{' '}
-                <Link to="/privacy-policy" className="text-plum-800 underline">Privacy Policy</Link> and{' '}
-                <Link to="/medical-disclaimer" className="text-plum-800 underline">Clinical Disclaimer</Link>.
-              </label>
-            </div>
+              <span>
+                I consent to processing my tracking entries under the{' '}
+                <Link to="/privacy-policy" className="text-cypress-600 underline">Privacy Policy</Link> and{' '}
+                <Link to="/medical-disclaimer" className="text-cypress-600 underline">Medical Disclaimer</Link>.
+              </span>
+            </label>
           </div>
 
           <button
             type="submit"
             disabled={loading}
-            className="w-full py-3 bg-plum-800 hover:bg-plum-700 text-white rounded-xl text-xs font-semibold shadow-card flex items-center justify-center gap-2 transition-all disabled:opacity-50"
+            className="w-full min-h-[44px] bg-cypress-600 hover:bg-cypress-700 text-white rounded-[10px] text-[14px] font-semibold flex items-center justify-center gap-2 transition-colors disabled:opacity-50"
           >
-            <span>{loading ? 'Creating Account...' : 'Continue to Health Onboarding'}</span>
+            <span>{loading ? 'Creating account...' : 'Continue to onboarding'}</span>
             <ArrowRight className="w-4 h-4" />
           </button>
         </form>
 
-        <div className="text-center text-xs text-slate-500 pt-2">
+        <p className="text-center text-[13.5px] text-parchment-600">
           Already have an account?{' '}
-          <Link to="/login" className="font-semibold text-plum-800 hover:underline">
-            Sign In
+          <Link to="/login" className="font-semibold text-cypress-600 hover:underline">
+            Sign in
           </Link>
-        </div>
+        </p>
       </div>
     </div>
   )
 }
-

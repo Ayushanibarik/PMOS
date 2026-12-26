@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 900" width="1440" height="900" font-family="Source Sans 3, system-ui, sans-serif">
+  <!-- Iteration 1: Initial wireframe-fidelity editorial landing layout -->
+  <rect width="1440" height="900" fill="#F6F4EF"/>
+  <rect x="0" y="0" width="1440" height="64" fill="#FFFFFF"/>
+  <line x1="0" y1="64" x2="1440" y2="64" stroke="#E2DDD2"/>
+  <text x="64" y="38" font-family="Newsreader, Georgia, serif" font-size="22" font-weight="500" fill="#1C2321">CycleAware</text>
+  <text x="600" y="37" font-size="14" fill="#49443D">How it works     Health guides     PCOS / PMOS     Sign in</text>
+  <rect x="1250" y="14" width="126" height="36" rx="10" fill="#1B4D4B"/>
+  <text x="1313" y="37" text-anchor="middle" font-size="13" font-weight="600" fill="#FFFFFF">Get started</text>
+
+  <!-- Hero V1: symmetric 2-column with boxed card -->
+  <g transform="translate(64, 140)">
+    <text x="0" y="0" font-size="12" font-weight="600" fill="#1B4D4B" letter-spacing="0.8">WOMEN'S HORMONAL HEALTH</text>
+    <text x="0" y="56" font-family="Newsreader, Georgia, serif" font-size="52" font-weight="500" fill="#1C2321">Understand your cycle.</text>
+    <text x="0" y="114" font-family="Newsreader, Georgia, serif" font-size="52" font-weight="500" fill="#1C2321">Recognize your patterns.</text>
+    <text x="0" y="160" font-size="17" fill="#49443D">Keep a calm, longitudinal record of your periods, symptoms,</text>
+    <text x="0" y="186" font-size="17" fill="#49443D">and lab results to share with your doctor when it matters.</text>
+    <rect x="0" y="218" width="190" height="46" rx="10" fill="#1B4D4B"/>
+    <text x="95" y="246" text-anchor="middle" font-size="14" font-weight="600" fill="#FFFFFF">Start your record</text>
+    <rect x="206" y="218" width="160" height="46" rx="10" fill="none" stroke="#CFC8BA"/>
+    <text x="286" y="246" text-anchor="middle" font-size="14" font-weight="600" fill="#1C2321">How it works</text>
+  </g>
+
+  <!-- Right preview card V1 (still too card-like, boxy) -->
+  <g transform="translate(820, 128)">
+    <rect width="540" height="380" rx="14" fill="#FFFFFF" stroke="#E2DDD2"/>
+    <text x="32" y="42" font-family="Newsreader, Georgia, serif" font-size="20" fill="#1C2321">Cycle rhythm overview</text>
+    <rect x="32" y="72" width="476" height="80" rx="10" fill="#F6F4EF"/>
+    <rect x="32" y="172" width="476" height="80" rx="10" fill="#F6F4EF"/>
+    <rect x="32" y="272" width="476" height="80" rx="10" fill="#F6F4EF"/>
+    <text x="52" y="116" font-size="14" fill="#49443D">Last 5 cycles: 38d · 44d · 36d · 52d · 40d</text>
+    <text x="52" y="216" font-size="14" fill="#49443D">Recorded note: recurring acne &amp; fatigue</text>
+    <text x="52" y="316" font-size="14" fill="#49443D">Clinician sharing: active (revocable anytime)</text>
+  </g>
+
+  <!-- 3 boxes below V1 -->
+  <g transform="translate(64, 590)">
+    <rect width="416" height="190" rx="14" fill="#FFFFFF" stroke="#E2DDD2"/>
+    <text x="28" y="44" font-family="Newsreader, Georgia, serif" font-size="20" fill="#1C2321">Track over time</text>
+    <text x="28" y="78" font-size="14" fill="#49443D">See patterns across 3 to 12 cycles.</text>
+
+    <g transform="translate(448, 0)">
+      <rect width="416" height="190" rx="14" fill="#FFFFFF" stroke="#E2DDD2"/>
+      <text x="28" y="44" font-family="Newsreader, Georgia, serif" font-size="20" fill="#1C2321">One connected record</text>
+      <text x="28" y="78" font-size="14" fill="#49443D">Cycles, symptoms, and labs together.</text>
+    </g>
+
+    <g transform="translate(896, 0)">
+      <rect width="416" height="190" rx="14" fill="#FFFFFF" stroke="#E2DDD2"/>
+      <text x="28" y="44" font-family="Newsreader, Georgia, serif" font-size="20" fill="#1C2321">Ready for your doctor</text>
+      <text x="28" y="78" font-size="14" fill="#49443D">Time-limited access you control.</text>
+    </g>
+  </g>
+
+  <!-- V1 Self-Critique Annotation Strip -->
+  <rect x="0" y="836" width="1440" height="64" fill="#FCF5F3"/>
+  <line x1="0" y1="836" x2="1440" y2="836" stroke="#EED1C8"/>
+  <text x="64" y="873" font-size="13" font-weight="600" fill="#7D3629">V1 CRITIQUE → Still reads like a generic 3-box SaaS hero; right panel is nested gray boxes with zero visual rhythm; missing bespoke cycle visualization &amp; calm editorial flow.</text>
+</svg>

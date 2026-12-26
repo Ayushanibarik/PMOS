@@ -117,7 +117,7 @@ export const ClinicalReportsPage: React.FC = () => {
   return (
     <div className="space-y-8 text-left">
       {/* Banner */}
-      <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 bg-white p-6 rounded-3xl border border-ivory-300 shadow-subtle">
+      <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 bg-white p-6 rounded-[16px] border border-parchment-300 shadow-subtle">
         <div className="space-y-1">
           <h1 className="font-serif text-2xl font-bold text-plum-900">
             Clinical Laboratory Reports & Documents
@@ -155,7 +155,7 @@ export const ClinicalReportsPage: React.FC = () => {
       {/* Grid: Lab Form (5 cols) + Document Upload (7 cols) */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
         {/* Lab Entry Form */}
-        <div className="lg:col-span-6 bg-white p-6 rounded-3xl border border-ivory-300 shadow-subtle space-y-4">
+        <div className="lg:col-span-6 bg-white p-6 rounded-[16px] border border-parchment-300 shadow-subtle space-y-4">
           <h2 className="font-serif font-bold text-lg text-plum-900 flex items-center gap-2">
             <FileSpreadsheet className="w-4 h-4 text-plum-800" />
             <span>Record Structured Laboratory Test</span>
@@ -169,7 +169,7 @@ export const ClinicalReportsPage: React.FC = () => {
               <select
                 value={testName}
                 onChange={(e) => handleTestChange(e.target.value)}
-                className="w-full px-3 py-2 border border-ivory-300 rounded-lg focus:outline-none focus:ring-1 focus:ring-plum-700 bg-white"
+                className="w-full px-3 py-2 border border-parchment-300 rounded-lg focus:outline-none focus:ring-1 focus:ring-plum-700 bg-white"
               >
                 {COMMON_TESTS.map((t) => (
                   <option key={t.name} value={t.name}>
@@ -191,7 +191,7 @@ export const ClinicalReportsPage: React.FC = () => {
                   value={value}
                   onChange={(e) => setValue(e.target.value ? Number(e.target.value) : '')}
                   placeholder="e.g., 68.5"
-                  className="w-full px-3 py-2 border border-ivory-300 rounded-lg focus:outline-none focus:ring-1 focus:ring-plum-700"
+                  className="w-full px-3 py-2 border border-parchment-300 rounded-lg focus:outline-none focus:ring-1 focus:ring-plum-700"
                 />
               </div>
 
@@ -204,7 +204,7 @@ export const ClinicalReportsPage: React.FC = () => {
                   required
                   value={unit}
                   onChange={(e) => setUnit(e.target.value)}
-                  className="w-full px-3 py-2 border border-ivory-300 rounded-lg focus:outline-none focus:ring-1 focus:ring-plum-700"
+                  className="w-full px-3 py-2 border border-parchment-300 rounded-lg focus:outline-none focus:ring-1 focus:ring-plum-700"
                 />
               </div>
             </div>
@@ -219,7 +219,7 @@ export const ClinicalReportsPage: React.FC = () => {
                   required
                   value={testDate}
                   onChange={(e) => setTestDate(e.target.value)}
-                  className="w-full px-3 py-2 border border-ivory-300 rounded-lg focus:outline-none focus:ring-1 focus:ring-plum-700"
+                  className="w-full px-3 py-2 border border-parchment-300 rounded-lg focus:outline-none focus:ring-1 focus:ring-plum-700"
                 />
               </div>
 
@@ -232,7 +232,7 @@ export const ClinicalReportsPage: React.FC = () => {
                   value={refRange}
                   onChange={(e) => setRefRange(e.target.value)}
                   placeholder="e.g., 15 - 70 ng/dL"
-                  className="w-full px-3 py-2 border border-ivory-300 rounded-lg focus:outline-none focus:ring-1 focus:ring-plum-700"
+                  className="w-full px-3 py-2 border border-parchment-300 rounded-lg focus:outline-none focus:ring-1 focus:ring-plum-700"
                 />
               </div>
             </div>
@@ -246,7 +246,7 @@ export const ClinicalReportsPage: React.FC = () => {
                 value={labName}
                 onChange={(e) => setLabName(e.target.value)}
                 placeholder="e.g., Metropolis / Apollo Diagnostics"
-                className="w-full px-3 py-2 border border-ivory-300 rounded-lg focus:outline-none focus:ring-1 focus:ring-plum-700"
+                className="w-full px-3 py-2 border border-parchment-300 rounded-lg focus:outline-none focus:ring-1 focus:ring-plum-700"
               />
             </div>
 
@@ -261,14 +261,14 @@ export const ClinicalReportsPage: React.FC = () => {
         </div>
 
         {/* Document Upload & File Storage */}
-        <div className="lg:col-span-6 bg-white p-6 rounded-3xl border border-ivory-300 shadow-subtle space-y-4">
+        <div className="lg:col-span-6 bg-white p-6 rounded-[16px] border border-parchment-300 shadow-subtle space-y-4">
           <h2 className="font-serif font-bold text-lg text-plum-900 flex items-center gap-2">
             <Upload className="w-4 h-4 text-plum-800" />
             <span>Upload Diagnostic PDF / Image</span>
           </h2>
 
           <form onSubmit={handleUploadFile} className="space-y-4 text-xs">
-            <div className="border-2 border-dashed border-ivory-300 rounded-2xl p-6 text-center hover:border-plum-400 transition-colors bg-ivory-50/50">
+            <div className="border-2 border-dashed border-parchment-300 rounded-2xl p-6 text-center hover:border-plum-400 transition-colors bg-parchment-50/50">
               <input
                 type="file"
                 accept=".pdf,.jpg,.jpeg,.png"
@@ -304,7 +304,7 @@ export const ClinicalReportsPage: React.FC = () => {
             {documents.length > 0 ? (
               <div className="space-y-1.5">
                 {documents.map((d) => (
-                  <div key={d.id} className="p-3 bg-ivory-50 rounded-xl border border-ivory-200 flex justify-between items-center">
+                  <div key={d.id} className="p-3 bg-parchment-50 rounded-xl border border-parchment-200 flex justify-between items-center">
                     <div className="flex items-center gap-2 truncate">
                       <FileText className="w-4 h-4 text-plum-700 flex-shrink-0" />
                       <span className="font-semibold text-plum-900 truncate">{d.original_filename}</span>
@@ -331,7 +331,7 @@ export const ClinicalReportsPage: React.FC = () => {
       </div>
 
       {/* Lab Results Table */}
-      <div className="bg-white p-6 sm:p-8 rounded-3xl border border-ivory-300 shadow-subtle space-y-4">
+      <div className="bg-white p-6 sm:p-8 rounded-[16px] border border-parchment-300 shadow-subtle space-y-4">
         <h2 className="font-serif font-bold text-xl text-plum-900">
           Structured Laboratory Results
         </h2>
@@ -340,7 +340,7 @@ export const ClinicalReportsPage: React.FC = () => {
           <div className="overflow-x-auto">
             <table className="w-full text-xs text-left border-collapse">
               <thead>
-                <tr className="border-b border-ivory-200 text-slate-400 uppercase text-[10px] font-bold">
+                <tr className="border-b border-parchment-200 text-slate-400 uppercase text-[10px] font-bold">
                   <th className="py-3 px-3">Date</th>
                   <th className="py-3 px-3">Test Name</th>
                   <th className="py-3 px-3">Result</th>
@@ -349,9 +349,9 @@ export const ClinicalReportsPage: React.FC = () => {
                   <th className="py-3 px-3 text-right">Action</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-ivory-200">
+              <tbody className="divide-y divide-parchment-200">
                 {labs.map((l) => (
-                  <tr key={l.id} className="hover:bg-ivory-50/50">
+                  <tr key={l.id} className="hover:bg-parchment-50/50">
                     <td className="py-3 px-3 font-semibold text-plum-900">{l.test_date}</td>
                     <td className="py-3 px-3 font-medium text-slate-700">{l.test_name}</td>
                     <td className="py-3 px-3 font-bold text-plum-800">{l.value} {l.unit}</td>

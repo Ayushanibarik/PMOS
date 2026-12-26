@@ -1,0 +1,107 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 960" width="1440" height="960" font-family="Source Sans 3, system-ui, sans-serif">
+  <!-- Iteration 2: Production-Grade Botanical-Editorial Public Landing -->
+  <rect width="1440" height="960" fill="#F6F4EF"/>
+
+  <!-- Calm Hairline Notice Bar (replaces heavy dark plum banner) -->
+  <rect width="1440" height="34" fill="#EEEAE1"/>
+  <text x="720" y="21" text-anchor="middle" font-size="12" fill="#49443D">Personal health record and early-pattern monitoring · Non-diagnostic · Always consult a qualified physician.</text>
+
+  <!-- Clean Single-Line Header -->
+  <rect y="34" width="1440" height="68" fill="#FAF8F4"/>
+  <line x1="0" y1="102" x2="1440" y2="102" stroke="#E2DDD2"/>
+  <g transform="translate(72, 52)">
+    <circle cx="16" cy="16" r="13" fill="none" stroke="#1B4D4B" stroke-width="2" stroke-dasharray="60 22" stroke-linecap="round" transform="rotate(-110 16 16)"/>
+    <path d="M 20 6 A 10 10 0 0 1 26 19" fill="none" stroke="#B85A48" stroke-width="2.2" stroke-linecap="round"/>
+    <circle cx="20" cy="6" r="2" fill="#B85A48"/>
+    <text x="40" y="22" font-family="Newsreader, Georgia, serif" font-size="22" font-weight="500" fill="#1C2321" letter-spacing="-0.4">CycleAware</text>
+  </g>
+  <text x="540" y="73" font-size="14" font-weight="500" fill="#49443D">How it works</text>
+  <text x="660" y="73" font-size="14" font-weight="500" fill="#49443D">Health guides</text>
+  <text x="786" y="73" font-size="14" font-weight="500" fill="#49443D">PCOS &amp; PMOS</text>
+  <text x="1142" y="73" font-size="14" font-weight="500" fill="#49443D">EN ▾</text>
+  <text x="1200" y="73" font-size="14" font-weight="600" fill="#1B4D4B">Sign in</text>
+  <rect x="1264" y="49" width="104" height="38" rx="10" fill="#1B4D4B"/>
+  <text x="1316" y="73" text-anchor="middle" font-size="13" font-weight="600" fill="#FFFFFF">Get started</text>
+
+  <!-- Hero V2: Asymmetric Editorial Typography + Bespoke Longitudinal Cadence Visual -->
+  <g transform="translate(72, 168)">
+    <text x="0" y="14" font-size="12" font-weight="600" fill="#1B4D4B" letter-spacing="1.2">MENSTRUAL &amp; HORMONAL HEALTH RECORD</text>
+    <text x="0" y="78" font-family="Newsreader, Georgia, serif" font-size="56" font-weight="500" fill="#1C2321" letter-spacing="-1.4">Clarity across</text>
+    <text x="0" y="138" font-family="Newsreader, Georgia, serif" font-size="56" font-weight="500" fill="#1C2321" letter-spacing="-1.4">every cycle you live.</text>
+    <text x="0" y="192" font-size="18" fill="#49443D">Track periods, symptoms, and clinical lab results in one calm,</text>
+    <text x="0" y="218" font-size="18" fill="#49443D">private record designed for both you and your gynecologist.</text>
+
+    <rect x="0" y="256" width="210" height="48" rx="10" fill="#1B4D4B"/>
+    <text x="105" y="285" text-anchor="middle" font-size="14" font-weight="600" fill="#FFFFFF">Start your health record</text>
+    <rect x="226" y="256" width="160" height="48" rx="10" fill="#FAF8F4" stroke="#CFC8BA"/>
+    <text x="306" y="285" text-anchor="middle" font-size="14" font-weight="600" fill="#1C2321">How it works</text>
+
+    <g transform="translate(0, 344)">
+      <circle cx="5" cy="-4" r="3" fill="#3B7059"/>
+      <text x="16" y="0" font-size="13" fill="#49443D">2023 International clinical guideline aligned</text>
+      <circle cx="294" cy="-4" r="3" fill="#3B7059"/>
+      <text x="305" y="0" font-size="13" fill="#49443D">Consent-first · DPDP Act 2023</text>
+    </g>
+  </g>
+
+  <!-- Bespoke Editorial Rhythm Panel (Single flat surface, zero box soup) -->
+  <g transform="translate(768, 152)">
+    <rect width="600" height="420" rx="16" fill="#FFFFFF" stroke="#E2DDD2"/>
+    <text x="36" y="42" font-size="11" font-weight="700" fill="#666056" letter-spacing="0.8">EXAMPLE LONGITUDINAL RECORD · 6 CYCLES</text>
+    <text x="36" y="76" font-family="Newsreader, Georgia, serif" font-size="26" font-weight="500" fill="#1C2321">Day 18 · Longer intervals observed</text>
+
+    <!-- Reference Band (21–35 days) -->
+    <rect x="36" y="138" width="528" height="86" rx="4" fill="#F2F7F4"/>
+    <line x1="36" y1="138" x2="564" y2="138" stroke="#C2D9D6" stroke-dasharray="4 4"/>
+    <line x1="36" y1="224" x2="564" y2="224" stroke="#C2D9D6" stroke-dasharray="4 4"/>
+    <text x="556" y="156" text-anchor="end" font-size="11" fill="#3B7059" font-weight="600">Typical 21–35d reference</text>
+
+    <!-- Smooth Curve of 6 cycles (38, 44, 34, 51, 42, 40) -->
+    <path d="M 68 130 C 122 106, 130 100, 162 104 C 204 110, 212 162, 256 154 C 300 146, 308 86, 350 86 C 392 86, 400 116, 444 116 C 488 116, 502 126, 536 126"
+          fill="none" stroke="#1B4D4B" stroke-width="2.5" stroke-linecap="round"/>
+
+    <!-- Data nodes -->
+    <circle cx="68" cy="130" r="5" fill="#B85A48"/><text x="68" y="114" text-anchor="middle" font-size="12" font-weight="600" fill="#1C2321">38d</text>
+    <circle cx="162" cy="104" r="5" fill="#B85A48"/><text x="162" y="88" text-anchor="middle" font-size="12" font-weight="600" fill="#1C2321">44d</text>
+    <circle cx="256" cy="154" r="5" fill="#3B7059"/><text x="256" y="178" text-anchor="middle" font-size="12" font-weight="600" fill="#1C2321">34d</text>
+    <circle cx="350" cy="86" r="5" fill="#B85A48"/><text x="350" y="70" text-anchor="middle" font-size="12" font-weight="600" fill="#1C2321">51d</text>
+    <circle cx="444" cy="116" r="5" fill="#B85A48"/><text x="444" y="100" text-anchor="middle" font-size="12" font-weight="600" fill="#1C2321">42d</text>
+    <circle cx="536" cy="126" r="5" fill="#B85A48"/><text x="536" y="110" text-anchor="middle" font-size="12" font-weight="600" fill="#1C2321">40d</text>
+
+    <line x1="36" y1="258" x2="564" y2="258" stroke="#EEEAE1"/>
+    <text x="36" y="286" font-size="13" font-weight="600" fill="#1C2321">Plain-language observation</text>
+    <text x="36" y="312" font-size="14" fill="#49443D">Four of your last six cycles were longer than 35 days.</text>
+    <text x="36" y="334" font-size="14" fill="#49443D">Consider sharing this summary at your next checkup.</text>
+
+    <line x1="36" y1="362" x2="564" y2="362" stroke="#EEEAE1"/>
+    <text x="36" y="392" font-size="12" fill="#666056">Last logged: 12 days ago · Next expected window: ~18–26 days</text>
+    <text x="564" y="392" text-anchor="end" font-size="12" font-weight="600" fill="#1B4D4B">Consent active →</text>
+  </g>
+
+  <!-- Ruled Editorial Feature Columns (NO card borders!) -->
+  <line x1="72" y1="640" x2="1368" y2="640" stroke="#DDD7CB"/>
+  <g transform="translate(72, 682)">
+    <text x="0" y="0" font-family="Newsreader, Georgia, serif" font-size="16" font-style="italic" fill="#B85A48">01</text>
+    <text x="0" y="34" font-family="Newsreader, Georgia, serif" font-size="22" font-weight="500" fill="#1C2321">Longitudinal by design</text>
+    <text x="0" y="64" font-size="14" fill="#49443D">One unusual period means very little. Track drift</text>
+    <text x="0" y="86" font-size="14" fill="#49443D">and variation across 3, 6, and 12 consecutive cycles.</text>
+
+    <g transform="translate(448, 0)">
+      <text x="0" y="0" font-family="Newsreader, Georgia, serif" font-size="16" font-style="italic" fill="#B85A48">02</text>
+      <text x="0" y="34" font-family="Newsreader, Georgia, serif" font-size="22" font-weight="500" fill="#1C2321">Calm, body-neutral language</text>
+      <text x="0" y="64" font-size="14" fill="#49443D">No alarmist risk scores, no weight shaming, and</text>
+      <text x="0" y="86" font-size="14" fill="#49443D">plain-English explanations built for real people.</text>
+    </g>
+
+    <g transform="translate(896, 0)">
+      <text x="0" y="0" font-family="Newsreader, Georgia, serif" font-size="16" font-style="italic" fill="#B85A48">03</text>
+      <text x="0" y="34" font-family="Newsreader, Georgia, serif" font-size="22" font-weight="500" fill="#1C2321">Ready for your physician</text>
+      <text x="0" y="64" font-size="14" fill="#49443D">Share a time-limited clinical summary with your</text>
+      <text x="0" y="86" font-size="14" fill="#49443D">gynecologist — revoke access in a single click.</text>
+    </g>
+  </g>
+
+  <rect x="0" y="896" width="1440" height="64" fill="#EAF2F1"/>
+  <line x1="0" y1="896" x2="1440" y2="896" stroke="#C2D9D6"/>
+  <text x="72" y="933" font-size="13" font-weight="600" fill="#1B4D4B">V2 REFINEMENT ✓ Ruled editorial rhythm replaces 3-card SaaS grid; bespoke cycle-cadence curve gives instant visual meaning; single hairline footer notice replaces heavy plum bar.</text>
+</svg>

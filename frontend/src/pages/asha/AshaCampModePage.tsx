@@ -1,16 +1,17 @@
 import React, { useState, useEffect } from 'react'
-import { Users, Wifi, WifiOff, Plus, CheckCircle2, AlertTriangle, ShieldCheck, RefreshCw, Send, X } from 'lucide-react'
+import { Wifi, WifiOff, Plus, RefreshCw, X } from 'lucide-react'
 import { api } from '../../services/api'
 import { AshaCampIntake } from '../../types'
+import { useToast } from '../../components/common/ToastProvider'
 
 export const AshaCampModePage: React.FC = () => {
+  const { notify } = useToast()
   const [isOnline, setIsOnline] = useState(navigator.onLine)
   const [records, setRecords] = useState<AshaCampIntake[]>([])
   const [offlineQueue, setOfflineQueue] = useState<any[]>([])
   const [showModal, setShowModal] = useState(false)
   const [isSyncing, setIsSyncing] = useState(false)
 
-  // Form state
   const [location, setLocation] = useState('Rampur Gram Panchayat Sub-Centre')
   const [campDate, setCampDate] = useState(new Date().toISOString().split('T')[0])
   const [age, setAge] = useState<number | ''>(21)
@@ -21,30 +22,6 @@ export const AshaCampModePage: React.FC = () => {
   const [height, setHeight] = useState<number | ''>(156)
   const [weight, setWeight] = useState<number | ''>(60)
 
-  useEffect(() => {
-    const handleOnline = () => setIsOnline(true)
-    const handleOffline = () => setIsOnline(false)
-    window.addEventListener('online', handleOnline)
-    window.addEventListener('offline', handleOffline)
-
-    // Load offline queue
-    const queued = localStorage.getItem('cycleaware_offline_camp_queue')
-    if (queued) {
-      try {
-        setOfflineQueue(JSON.parse(queued))
-      } catch (e) {
-        console.error(e)
-      }
-    }
-
-    loadRecords()
-
-    return () => {
-      window.removeEventListener('online', handleOnline)
-      window.removeEventListener('offline', handleOffline)
-    }
-  }, [])
-
   const loadRecords = async () => {
     try {
       const data = await api.listAshaCampRecords()
@@ -54,9 +31,31 @@ export const AshaCampModePage: React.FC = () => {
     }
   }
 
+  useEffect(() => {
+    const handleOnline = () => setIsOnline(true)
+    const handleOffline = () => setIsOnline(false)
+    window.addEventListener('online', handleOnline)
+    window.addEventListener('offline', handleOffline)
+
+    const queued = localStorage.getItem('cycleaware_offline_camp_queue')
+    if (queued) {
+      try {
+        setOfflineQueue(JSON.parse(queued))
+      } catch {
+        // ignore corrupted queue
+      }
+    }
+
+    loadRecords()
+    return () => {
+      window.removeEventListener('online', handleOnline)
+      window.removeEventListener('offline', handleOffline)
+    }
+  }, [])
+
   const toggleSymptom = (code: string) => {
-    setSymptoms(prev =>
-      prev.includes(code) ? prev.filter(c => c !== code) : [...prev, code]
+    setSymptoms((prev) =>
+      prev.includes(code) ? prev.filter((c) => c !== code) : [...prev, code]
     )
   }
 
@@ -71,26 +70,25 @@ export const AshaCampModePage: React.FC = () => {
       symptoms_reported: symptoms,
       waist_cm: Number(waist) || undefined,
       height_cm: Number(height) || undefined,
-      weight_kg: Number(weight) || undefined
+      weight_kg: Number(weight) || undefined,
     }
 
     if (!isOnline) {
-      // Save to offline queue
       const updatedQueue = [...offlineQueue, { ...payload, offline_id: Date.now() }]
       setOfflineQueue(updatedQueue)
       localStorage.setItem('cycleaware_offline_camp_queue', JSON.stringify(updatedQueue))
-      alert('Network offline: Screening record saved securely to local queue.')
+      notify('Offline: screening saved to local queue for later sync.', 'info')
       setShowModal(false)
       return
     }
 
     try {
       await api.createAshaCampIntake(payload)
-      alert('Camp screening record submitted successfully!')
+      notify('Screening intake saved and tokenized.', 'success')
       setShowModal(false)
       loadRecords()
     } catch (err: any) {
-      alert(`Submission failed: ${err.message}`)
+      notify(`Could not submit intake: ${err.message}`, 'error')
     }
   }
 
@@ -103,200 +101,154 @@ export const AshaCampModePage: React.FC = () => {
       }
       setOfflineQueue([])
       localStorage.removeItem('cycleaware_offline_camp_queue')
-      alert('All offline records synchronized with primary server!')
+      notify('All offline screening records synchronized.', 'success')
       loadRecords()
     } catch (err: any) {
-      alert(`Sync error: ${err.message}`)
+      notify(`Sync error: ${err.message}`, 'error')
     } finally {
       setIsSyncing(false)
     }
   }
 
   return (
-    <div className="max-w-6xl mx-auto space-y-6 animate-fade-in p-4 sm:p-6">
-      {/* Top Banner */}
-      <div className="bg-gradient-to-r from-plum-900 to-plum-950 text-white rounded-2xl p-6 shadow-md border border-plum-800 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-        <div>
-          <div className="flex items-center gap-2 mb-1">
-            <span className="px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase bg-amber-400 text-plum-950">
-              Community Health Worker Portal
+    <div className="space-y-6">
+      {/* High-Contrast Daylight Field Header */}
+      <section className="bg-cypress-700 text-white rounded-[14px] p-6 sm:p-8 flex flex-col sm:flex-row sm:items-center justify-between gap-5">
+        <div className="space-y-2">
+          <div className="flex flex-wrap items-center gap-3 text-[12px] font-semibold">
+            <span className="uppercase tracking-[0.08em] text-cypress-200">
+              ASHA Community Outreach
             </span>
-            <div className="flex items-center gap-1.5 text-xs text-lavender-200">
+            <span className="inline-flex items-center gap-1.5 text-white">
               {isOnline ? (
-                <span className="flex items-center gap-1 text-emerald-400 font-semibold">
-                  <Wifi className="w-3.5 h-3.5" /> Online Mode
-                </span>
+                <><Wifi className="w-4 h-4 text-sage-300" /> Online · Records isolated</>
               ) : (
-                <span className="flex items-center gap-1 text-amber-400 font-semibold">
-                  <WifiOff className="w-3.5 h-3.5" /> Air-Gapped Offline Mode
-                </span>
+                <><WifiOff className="w-4 h-4 text-ochre-200" /> Offline queue active</>
               )}
-            </div>
+            </span>
           </div>
-          <h1 className="text-2xl font-bold">ASHA Worker Camp Mode</h1>
-          <p className="text-xs text-lavender-200 mt-1 max-w-xl">
-            Offline-first rural field camp screening portal. Enforces strict patient data isolation—no worker can view longitudinal history of other individuals.
+          <h1 className="font-serif text-[26px] sm:text-[30px] font-medium text-white">
+            Field Camp Screening
+          </h1>
+          <p className="text-[14px] text-cypress-100 max-w-xl leading-relaxed">
+            Designed for bright outdoor use with large touch controls. Every intake receives an anonymous token so individual records remain separated.
           </p>
         </div>
 
-        <div className="flex items-center gap-2">
+        <div className="flex flex-wrap gap-2.5 shrink-0">
           {offlineQueue.length > 0 && (
             <button
+              type="button"
               onClick={handleSyncOfflineQueue}
               disabled={isSyncing || !isOnline}
-              className="px-4 py-2 bg-amber-500 hover:bg-amber-600 text-plum-950 text-xs font-bold rounded-xl shadow transition flex items-center gap-1.5 disabled:opacity-50"
+              className="min-h-[48px] px-4 rounded-[10px] bg-ochre-500 hover:bg-ochre-600 text-white text-[14px] font-semibold inline-flex items-center gap-2 disabled:opacity-50"
             >
-              <RefreshCw className={`w-3.5 h-3.5 ${isSyncing ? 'animate-spin' : ''}`} />
-              Sync Queue ({offlineQueue.length})
+              <RefreshCw className={`w-4 h-4 ${isSyncing ? 'animate-spin' : ''}`} />
+              Sync ({offlineQueue.length})
             </button>
           )}
-
           <button
+            type="button"
             onClick={() => setShowModal(true)}
-            className="px-4 py-2 bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold rounded-xl shadow transition flex items-center gap-1.5"
+            className="min-h-[48px] px-5 rounded-[10px] bg-white hover:bg-parchment-100 text-cypress-900 text-[14px] font-semibold inline-flex items-center gap-2"
           >
-            <Plus className="w-4 h-4" />
-            New Patient Screening
+            <Plus className="w-5 h-5" />
+            New screening
           </button>
         </div>
-      </div>
+      </section>
 
-      {/* Camp Records Summary */}
-      <div className="bg-white rounded-2xl p-6 shadow-sm border border-slate-200">
-        <h3 className="text-base font-bold text-plum-900 mb-1">
-          Logged Camp Screening Records
-        </h3>
-        <p className="text-xs text-slate-500 mb-4">
-          Tokenized records created during community outreach sessions. Identifying patient data is anonymized.
-        </p>
+      {/* Records Table */}
+      <section className="bg-white rounded-[14px] border border-parchment-400 p-6 space-y-4">
+        <div className="space-y-1">
+          <h2 className="font-serif text-[21px] font-medium text-parchment-900">
+            Session screening log
+          </h2>
+          <p className="text-[13px] text-parchment-600">
+            Anonymous tokens only — personal names and historical charts are never exposed.
+          </p>
+        </div>
 
         {records.length === 0 ? (
-          <div className="text-center py-12 text-slate-400 border border-dashed border-slate-200 rounded-xl">
-            <Users className="w-10 h-10 mx-auto mb-2 opacity-50" />
-            <p className="text-sm">No screening intakes recorded in this session yet.</p>
+          <div className="py-12 text-center text-[14px] text-parchment-600 border border-dashed border-parchment-400 rounded-[10px]">
+            No screenings recorded in this session yet.
           </div>
         ) : (
           <div className="overflow-x-auto">
-            <table className="w-full text-left text-xs border-collapse">
+            <table className="w-full text-left border-collapse text-[13.5px]">
               <thead>
-                <tr className="border-b border-slate-200 text-slate-500 bg-slate-50">
-                  <th className="py-2.5 px-3 font-semibold">Patient Token</th>
-                  <th className="py-2.5 px-3 font-semibold">Camp Location</th>
-                  <th className="py-2.5 px-3 font-semibold">Age</th>
-                  <th className="py-2.5 px-3 font-semibold">Cycle Status</th>
-                  <th className="py-2.5 px-3 font-semibold">South Asian Risk Flag</th>
-                  <th className="py-2.5 px-3 font-semibold">Triage Recommendation</th>
-                  <th className="py-2.5 px-3 font-semibold">Sync Status</th>
+                <tr className="border-b border-parchment-300 text-[11px] font-semibold uppercase tracking-[0.06em] text-parchment-600">
+                  <th className="py-3 pr-4">Token</th>
+                  <th className="py-3 px-4">Location</th>
+                  <th className="py-3 px-4">Age</th>
+                  <th className="py-3 px-4">Cycle</th>
+                  <th className="py-3 px-4">Flag</th>
+                  <th className="py-3 px-4">Guidance</th>
+                  <th className="py-3 pl-4">Sync</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-slate-100">
+              <tbody className="divide-y divide-parchment-200">
                 {records.map((r) => (
-                  <tr key={r.id} className="hover:bg-slate-50 transition">
-                    <td className="py-2.5 px-3 font-mono font-bold text-plum-900">
+                  <tr key={r.id}>
+                    <td className="py-3 pr-4 font-mono font-semibold text-parchment-900 whitespace-nowrap">
                       {r.anonymous_patient_token}
                     </td>
-                    <td className="py-2.5 px-3 text-slate-700">{r.camp_location}</td>
-                    <td className="py-2.5 px-3 text-slate-700">{r.age} yrs</td>
-                    <td className="py-2.5 px-3 capitalize text-slate-700">{r.cycle_regularity}</td>
-                    <td className="py-2.5 px-3">
-                      {r.asian_indian_risk_flag ? (
-                        <span className="px-2 py-0.5 rounded bg-rose-100 text-rose-800 font-semibold text-[10px]">
-                          Risk Flag
-                        </span>
-                      ) : (
-                        <span className="px-2 py-0.5 rounded bg-slate-100 text-slate-600 text-[10px]">
-                          Standard
-                        </span>
-                      )}
-                    </td>
-                    <td className="py-2.5 px-3 font-medium text-slate-800">{r.triage_recommendation}</td>
-                    <td className="py-2.5 px-3">
-                      <span className="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-[10px] font-bold">
-                        {r.sync_status}
+                    <td className="py-3 px-4 text-parchment-800">{r.camp_location}</td>
+                    <td className="py-3 px-4 tabular-nums whitespace-nowrap">{r.age} yrs</td>
+                    <td className="py-3 px-4 capitalize whitespace-nowrap">{r.cycle_regularity}</td>
+                    <td className="py-3 px-4 whitespace-nowrap">
+                      <span className={`inline-flex items-center gap-1.5 text-[12.5px] font-semibold ${r.asian_indian_risk_flag ? 'text-terracotta-700' : 'text-parchment-600'}`}>
+                        <span className={`w-2 h-2 rounded-full ${r.asian_indian_risk_flag ? 'bg-terracotta-500' : 'bg-parchment-400'}`} />
+                        {r.asian_indian_risk_flag ? 'Follow-up' : 'Standard'}
                       </span>
                     </td>
+                    <td className="py-3 px-4 text-parchment-800">{r.triage_recommendation}</td>
+                    <td className="py-3 pl-4 font-semibold text-sage-700 capitalize whitespace-nowrap">{r.sync_status}</td>
                   </tr>
                 ))}
               </tbody>
             </table>
           </div>
         )}
-      </div>
+      </section>
 
-      {/* Screening Modal */}
       {showModal && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm animate-fade-in">
-          <div className="bg-white rounded-2xl max-w-lg w-full p-6 shadow-2xl relative border border-slate-100 max-h-[90vh] overflow-y-auto">
-            <button
-              onClick={() => setShowModal(false)}
-              className="absolute top-4 right-4 p-2 text-slate-400 hover:text-slate-600 rounded-full hover:bg-slate-100 transition"
-            >
-              <X className="w-5 h-5" />
-            </button>
-
-            <h3 className="text-lg font-bold text-plum-900 mb-1">
-              Field Camp Patient Intake
-            </h3>
-            <p className="text-xs text-slate-500 mb-4">
-              Rapid anonymous screening questionnaire with South Asian metabolic indicators
-            </p>
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-parchment-900/50 backdrop-blur-[2px]">
+          <div className="bg-white rounded-[16px] max-w-lg w-full p-6 shadow-overlay border border-parchment-400 max-h-[90vh] overflow-y-auto">
+            <div className="flex items-center justify-between pb-4 border-b border-parchment-200 mb-5">
+              <h3 className="font-serif text-[22px] font-medium text-parchment-900">
+                Anonymous field intake
+              </h3>
+              <button type="button" onClick={() => setShowModal(false)} className="p-2 text-parchment-600 hover:text-parchment-900 rounded-[8px]">
+                <X className="w-5 h-5" />
+              </button>
+            </div>
 
             <form onSubmit={handleSubmitIntake} className="space-y-4">
-              <div className="grid grid-cols-2 gap-3">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
-                  <label className="text-xs font-bold text-slate-700 block mb-1">Camp Location</label>
-                  <input
-                    type="text"
-                    value={location}
-                    onChange={(e) => setLocation(e.target.value)}
-                    className="w-full text-xs border border-slate-300 rounded-xl p-2.5 font-medium"
-                    required
-                  />
+                  <label className="text-[13px] font-semibold text-parchment-900 block mb-1.5">Camp location</label>
+                  <input type="text" value={location} onChange={(e) => setLocation(e.target.value)} required className="w-full min-h-[48px] text-[14px] px-3.5 border border-parchment-400 rounded-[10px] bg-parchment-50" />
                 </div>
                 <div>
-                  <label className="text-xs font-bold text-slate-700 block mb-1">Camp Date</label>
-                  <input
-                    type="date"
-                    value={campDate}
-                    onChange={(e) => setCampDate(e.target.value)}
-                    className="w-full text-xs border border-slate-300 rounded-xl p-2.5 font-medium"
-                    required
-                  />
+                  <label className="text-[13px] font-semibold text-parchment-900 block mb-1.5">Date</label>
+                  <input type="date" value={campDate} onChange={(e) => setCampDate(e.target.value)} required className="w-full min-h-[48px] text-[14px] px-3.5 border border-parchment-400 rounded-[10px] bg-parchment-50" />
                 </div>
               </div>
 
-              <div className="grid grid-cols-3 gap-3">
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                 <div>
-                  <label className="text-xs font-bold text-slate-700 block mb-1">Age (Years)</label>
-                  <input
-                    type="number"
-                    min={10}
-                    max={65}
-                    value={age}
-                    onChange={(e) => setAge(Number(e.target.value))}
-                    className="w-full text-xs border border-slate-300 rounded-xl p-2.5 font-medium"
-                    required
-                  />
+                  <label className="text-[13px] font-semibold text-parchment-900 block mb-1.5">Age (yrs)</label>
+                  <input type="number" min={10} max={65} value={age} onChange={(e) => setAge(Number(e.target.value))} required className="w-full min-h-[48px] text-[14px] px-3.5 border border-parchment-400 rounded-[10px] bg-parchment-50" />
                 </div>
                 <div>
-                  <label className="text-xs font-bold text-slate-700 block mb-1">Menarche Age</label>
-                  <input
-                    type="number"
-                    min={8}
-                    max={20}
-                    value={menarcheAge}
-                    onChange={(e) => setMenarcheAge(Number(e.target.value))}
-                    className="w-full text-xs border border-slate-300 rounded-xl p-2.5 font-medium"
-                  />
+                  <label className="text-[13px] font-semibold text-parchment-900 block mb-1.5">Menarche age</label>
+                  <input type="number" min={8} max={20} value={menarcheAge} onChange={(e) => setMenarcheAge(Number(e.target.value))} className="w-full min-h-[48px] text-[14px] px-3.5 border border-parchment-400 rounded-[10px] bg-parchment-50" />
                 </div>
                 <div>
-                  <label className="text-xs font-bold text-slate-700 block mb-1">Cycle Pattern</label>
-                  <select
-                    value={regularity}
-                    onChange={(e) => setRegularity(e.target.value)}
-                    className="w-full text-xs border border-slate-300 rounded-xl p-2.5 bg-white font-medium"
-                  >
-                    <option value="regular">Regular (21-35d)</option>
+                  <label className="text-[13px] font-semibold text-parchment-900 block mb-1.5">Cycle pattern</label>
+                  <select value={regularity} onChange={(e) => setRegularity(e.target.value)} className="w-full min-h-[48px] text-[14px] px-3 border border-parchment-400 rounded-[10px] bg-white">
+                    <option value="regular">Regular (21–35d)</option>
                     <option value="irregular">Irregular (&gt;35d)</option>
                     <option value="absent">Absent (&gt;90d)</option>
                   </select>
@@ -304,26 +256,19 @@ export const AshaCampModePage: React.FC = () => {
               </div>
 
               <div>
-                <label className="text-xs font-bold text-slate-700 block mb-1.5">
-                  Reported Physical Indicators
-                </label>
-                <div className="grid grid-cols-2 gap-2 text-xs">
+                <span className="text-[13px] font-semibold text-parchment-900 block mb-2">Reported indicators</span>
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-[13.5px]">
                   {[
-                    { code: 'facial_acne', label: 'Persistent Acne' },
-                    { code: 'excess_facial_hair', label: 'Facial / Chin Hair' },
-                    { code: 'hair_thinning', label: 'Scalp Hair Thinning' },
-                    { code: 'weight_gain', label: 'Unexplained Weight Gain' },
-                    { code: 'dark_skin_patches', label: 'Dark Neck Folds (Acanthosis)' },
-                    { code: 'cramps', label: 'Severe Menstrual Pain' }
-                  ].map(s => (
-                    <label key={s.code} className="flex items-center gap-2 p-2 border border-slate-200 rounded-lg cursor-pointer bg-slate-50 hover:bg-white">
-                      <input
-                        type="checkbox"
-                        checked={symptoms.includes(s.code)}
-                        onChange={() => toggleSymptom(s.code)}
-                        className="rounded text-plum-600 focus:ring-plum-500"
-                      />
-                      <span className="font-medium text-slate-700">{s.label}</span>
+                    { code: 'facial_acne', label: 'Persistent acne' },
+                    { code: 'excess_facial_hair', label: 'Facial or chin hair' },
+                    { code: 'hair_thinning', label: 'Scalp hair thinning' },
+                    { code: 'weight_gain', label: 'Unexplained weight change' },
+                    { code: 'dark_skin_patches', label: 'Dark neck skin folds' },
+                    { code: 'cramps', label: 'Severe menstrual pain' },
+                  ].map((s) => (
+                    <label key={s.code} className="flex items-center gap-2.5 min-h-[44px] px-3 border border-parchment-300 rounded-[10px] cursor-pointer bg-parchment-50">
+                      <input type="checkbox" checked={symptoms.includes(s.code)} onChange={() => toggleSymptom(s.code)} className="w-4 h-4 rounded accent-cypress-600" />
+                      <span>{s.label}</span>
                     </label>
                   ))}
                 </div>
@@ -331,47 +276,25 @@ export const AshaCampModePage: React.FC = () => {
 
               <div className="grid grid-cols-3 gap-3">
                 <div>
-                  <label className="text-xs font-bold text-slate-700 block mb-1">Waist (cm)</label>
-                  <input
-                    type="number"
-                    value={waist}
-                    onChange={(e) => setWaist(Number(e.target.value))}
-                    className="w-full text-xs border border-slate-300 rounded-xl p-2.5 font-medium"
-                  />
+                  <label className="text-[13px] font-semibold text-parchment-900 block mb-1.5">Waist (cm)</label>
+                  <input type="number" value={waist} onChange={(e) => setWaist(Number(e.target.value))} className="w-full min-h-[48px] text-[14px] px-3 border border-parchment-400 rounded-[10px] bg-parchment-50" />
                 </div>
                 <div>
-                  <label className="text-xs font-bold text-slate-700 block mb-1">Height (cm)</label>
-                  <input
-                    type="number"
-                    value={height}
-                    onChange={(e) => setHeight(Number(e.target.value))}
-                    className="w-full text-xs border border-slate-300 rounded-xl p-2.5 font-medium"
-                  />
+                  <label className="text-[13px] font-semibold text-parchment-900 block mb-1.5">Height (cm)</label>
+                  <input type="number" value={height} onChange={(e) => setHeight(Number(e.target.value))} className="w-full min-h-[48px] text-[14px] px-3 border border-parchment-400 rounded-[10px] bg-parchment-50" />
                 </div>
                 <div>
-                  <label className="text-xs font-bold text-slate-700 block mb-1">Weight (kg)</label>
-                  <input
-                    type="number"
-                    value={weight}
-                    onChange={(e) => setWeight(Number(e.target.value))}
-                    className="w-full text-xs border border-slate-300 rounded-xl p-2.5 font-medium"
-                  />
+                  <label className="text-[13px] font-semibold text-parchment-900 block mb-1.5">Weight (kg)</label>
+                  <input type="number" value={weight} onChange={(e) => setWeight(Number(e.target.value))} className="w-full min-h-[48px] text-[14px] px-3 border border-parchment-400 rounded-[10px] bg-parchment-50" />
                 </div>
               </div>
 
               <div className="flex justify-end gap-2 pt-3">
-                <button
-                  type="button"
-                  onClick={() => setShowModal(false)}
-                  className="px-4 py-2 border border-slate-300 text-slate-700 text-xs font-medium rounded-xl hover:bg-slate-50"
-                >
+                <button type="button" onClick={() => setShowModal(false)} className="min-h-[48px] px-5 border border-parchment-400 rounded-[10px] text-[14px] font-semibold text-parchment-900">
                   Cancel
                 </button>
-                <button
-                  type="submit"
-                  className="px-5 py-2 bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold rounded-xl shadow"
-                >
-                  Save & Generate Token
+                <button type="submit" className="min-h-[48px] px-6 bg-cypress-700 hover:bg-cypress-800 text-white rounded-[10px] text-[14px] font-semibold">
+                  Save &amp; generate token
                 </button>
               </div>
             </form>

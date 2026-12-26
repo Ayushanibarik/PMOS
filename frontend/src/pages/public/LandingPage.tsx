@@ -1,360 +1,297 @@
-import React from 'react'
+import React, { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
-import { 
-  Heart, 
-  Calendar, 
-  Activity, 
-  ShieldCheck, 
-  TrendingUp, 
-  Clock, 
-  Share2, 
-  FileText, 
-  CheckCircle2, 
-  AlertTriangle,
-  ArrowRight,
-  Stethoscope,
-  Lock
-} from 'lucide-react'
+import { ArrowRight, ChevronDown } from 'lucide-react'
+import { CycleCadenceChart } from '../../components/common/CycleCadenceChart'
+
+const sampleCadence = [
+  { label: 'C1', days: 38, irregular: true },
+  { label: 'C2', days: 44, irregular: true },
+  { label: 'C3', days: 34, irregular: false },
+  { label: 'C4', days: 51, irregular: true },
+  { label: 'C5', days: 42, irregular: true },
+  { label: 'C6', days: 40, irregular: true },
+]
+
+const faqs = [
+  {
+    q: 'Does CycleAware diagnose PCOS, PCOD, or PMOS?',
+    a: 'No. CycleAware is an early-pattern monitoring and personal recordkeeping tool. A definitive diagnosis requires evaluation by a qualified gynecologist or endocrinologist, physical examination, and appropriate laboratory tests or ultrasound.',
+  },
+  {
+    q: 'How are PCOS, PCOD, and PMOS related?',
+    a: 'PCOD is widely used in India, while PCOS has been the established international term. In May 2026, updated international guidance introduced PMOS (Polycystic Metabolic Ovarian Syndrome) to reflect its metabolic and endocrine nature. They describe the same clinical spectrum.',
+  },
+  {
+    q: 'Is it safe for teenagers and adolescents?',
+    a: 'Yes, with strict clinical guardrails. During the first years after menarche, irregular cycles are often part of normal pubertal development. Adult thresholds and screening scores are never applied to users under 18.',
+  },
+  {
+    q: 'Who can see my health records?',
+    a: 'Only you. Physicians only gain access when you generate a time-limited sharing code, and you can revoke that access immediately at any time.',
+  },
+]
 
 export const LandingPage: React.FC = () => {
   const { t } = useTranslation()
+  const [openFaq, setOpenFaq] = useState<number | null>(0)
 
   return (
-    <div className="space-y-24">
-      {/* Hero Section */}
-      <section className="relative pt-12 pb-20 overflow-hidden">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-            {/* Left Copy */}
-            <div className="lg:col-span-7 space-y-6 text-left">
-              <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-rose-50 border border-rose-200 text-rose-700 text-xs font-semibold">
-                <ShieldCheck className="w-3.5 h-3.5 text-rose-500" />
-                <span>Evidence-Informed Hormonal Health Intelligence</span>
-              </div>
-
-              <h1 className="font-serif text-4xl sm:text-5xl lg:text-6xl font-bold text-plum-900 leading-[1.15]">
-                {t('hero.headline')}
-              </h1>
-
-              <p className="text-base sm:text-lg text-slate-600 leading-relaxed max-w-2xl">
-                {t('hero.subheadline')}
-              </p>
-
-              <div className="flex flex-col sm:flex-row gap-3 pt-2">
-                <Link
-                  to="/register"
-                  className="px-6 py-3.5 bg-plum-800 hover:bg-plum-700 text-white rounded-xl text-sm font-semibold shadow-card flex items-center justify-center gap-2 transition-all hover:scale-[1.02]"
-                >
-                  <span>{t('hero.startBtn')}</span>
-                  <ArrowRight className="w-4 h-4" />
-                </Link>
-                <Link
-                  to="/how-it-works"
-                  className="px-6 py-3.5 bg-white hover:bg-ivory-50 text-slate-700 border border-ivory-300 rounded-xl text-sm font-semibold shadow-subtle flex items-center justify-center gap-2 transition-all"
-                >
-                  <span>{t('hero.exploreBtn')}</span>
-                </Link>
-              </div>
-
-              <div className="pt-4 flex items-center gap-6 text-xs text-slate-500">
-                <div className="flex items-center gap-1.5">
-                  <CheckCircle2 className="w-4 h-4 text-sage-500" />
-                  <span>2023 International Clinical Guidelines</span>
-                </div>
-                <div className="flex items-center gap-1.5">
-                  <Lock className="w-4 h-4 text-sage-500" />
-                  <span>Privacy-First & DPDP Act 2023</span>
-                </div>
-              </div>
-            </div>
-
-            {/* Right Visual: Interactive Menstrual Timeline & Health Card Preview */}
-            <div className="lg:col-span-5 relative">
-              <div className="relative mx-auto w-full max-w-md bg-white rounded-3xl p-6 shadow-elevated border border-ivory-300 space-y-5">
-                <div className="flex items-center justify-between pb-3 border-b border-ivory-200">
-                  <div className="flex items-center gap-2">
-                    <div className="w-8 h-8 rounded-lg bg-rose-100 flex items-center justify-center">
-                      <Heart className="w-4 h-4 text-rose-600" />
-                    </div>
-                    <div>
-                      <div className="text-xs font-bold text-plum-900">Current Cycle: Day 18</div>
-                      <div className="text-[10px] text-slate-400">Next predicted window in 12–15 days</div>
-                    </div>
-                  </div>
-                  <span className="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-sage-50 text-sage-700 border border-sage-200">
-                    Sufficient History
-                  </span>
-                </div>
-
-                {/* Timeline Visual Mock */}
-                <div className="space-y-2">
-                  <div className="text-[11px] font-bold text-slate-500 uppercase tracking-wider">
-                    Recent Cycle Lengths (Days)
-                  </div>
-                  <div className="grid grid-cols-5 gap-2 text-center text-xs">
-                    {[
-                      { len: 38, irregular: true, tag: 'Cycle 1' },
-                      { len: 44, irregular: true, tag: 'Cycle 2' },
-                      { len: 36, irregular: true, tag: 'Cycle 3' },
-                      { len: 52, irregular: true, tag: 'Cycle 4' },
-                      { len: 40, irregular: true, tag: 'Cycle 5' }
-                    ].map((c, i) => (
-                      <div key={i} className="bg-ivory-50 p-2 rounded-xl border border-ivory-200">
-                        <div className="text-base font-bold text-plum-900">{c.len}d</div>
-                        <div className="text-[9px] text-rose-500 font-semibold">Outside ref</div>
-                      </div>
-                    ))}
-                  </div>
-                </div>
-
-                {/* Pattern Observation Card Mock */}
-                <div className="bg-plum-50/70 p-3.5 rounded-2xl border border-plum-100 space-y-1.5">
-                  <div className="flex items-center gap-1.5 text-xs font-bold text-plum-900">
-                    <AlertTriangle className="w-3.5 h-3.5 text-rose-500" />
-                    <span>Evidence-Informed Observation</span>
-                  </div>
-                  <p className="text-[11px] text-slate-600 leading-relaxed">
-                    "4 of your last 5 cycles exceeded the 35-day adult reference threshold. 
-                    Consider discussing ovulatory variability with your clinician."
-                  </p>
-                  <div className="text-[9px] text-lavender-500 font-medium">
-                    Guideline: International PCOS/PMOS Guidelines 2023
-                  </div>
-                </div>
-
-                <div className="flex items-center justify-between text-xs text-slate-500 pt-1">
-                  <span>Clinician Access: Active</span>
-                  <span className="font-semibold text-plum-800">CA-DEMO2026</span>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Section 1: Why Menstrual Health Monitoring Matters */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="text-center max-w-3xl mx-auto space-y-3 mb-16">
-          <h2 className="font-serif text-3xl sm:text-4xl font-bold text-plum-900">
-            Why Menstrual Health Monitoring Matters
-          </h2>
-          <p className="text-slate-600 text-sm sm:text-base leading-relaxed">
-            Menstruation is often called the fifth vital sign. Your cycle length, ovulatory regularity,
-            and hormonal fluctuations provide crucial clues about your metabolic and reproductive vitality.
-          </p>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-          <div className="bg-white p-6 rounded-2xl border border-ivory-300 shadow-subtle space-y-3">
-            <div className="w-10 h-10 rounded-xl bg-plum-50 flex items-center justify-center text-plum-800">
-              <TrendingUp className="w-5 h-5" />
-            </div>
-            <h3 className="font-serif font-bold text-lg text-plum-900">
-              Longitudinal Perspective
-            </h3>
-            <p className="text-xs text-slate-600 leading-relaxed">
-              A single irregular period is rarely a sign of disease. True clinical evaluation requires
-              understanding persistent trends across 3, 6, and 12 consecutive cycles.
+    <div className="text-parchment-900">
+      {/* Asymmetric Editorial Hero */}
+      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-12 pb-16 lg:pt-20 lg:pb-24">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-14 items-center">
+          <div className="lg:col-span-6 space-y-6">
+            <p className="text-[12px] font-semibold uppercase tracking-[0.12em] text-cypress-600">
+              Menstrual &amp; Hormonal Health Record
             </p>
-          </div>
-
-          <div className="bg-white p-6 rounded-2xl border border-ivory-300 shadow-subtle space-y-3">
-            <div className="w-10 h-10 rounded-xl bg-rose-50 flex items-center justify-center text-rose-600">
-              <Activity className="w-5 h-5" />
-            </div>
-            <h3 className="font-serif font-bold text-lg text-plum-900">
-              Beyond Isolated Symptoms
-            </h3>
-            <p className="text-xs text-slate-600 leading-relaxed">
-              Acne, facial hair growth, or weight changes cannot be evaluated in a vacuum. CycleAware
-              connects physical signs with your cycle calendar and clinical test results.
+            <h1 className="font-serif text-[38px] sm:text-[48px] lg:text-[56px] leading-[1.08] font-medium tracking-[-0.025em] text-parchment-900">
+              {t('hero.headline')}
+            </h1>
+            <p className="text-[16.5px] sm:text-[18px] leading-[1.6] text-parchment-700 max-w-xl">
+              {t('hero.subheadline')}
             </p>
-          </div>
-
-          <div className="bg-white p-6 rounded-2xl border border-ivory-300 shadow-subtle space-y-3">
-            <div className="w-10 h-10 rounded-xl bg-sage-50 flex items-center justify-center text-sage-600">
-              <Stethoscope className="w-5 h-5" />
+            <div className="flex flex-col sm:flex-row gap-3 pt-2">
+              <Link
+                to="/register"
+                className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-[10px] bg-cypress-600 hover:bg-cypress-700 text-white text-[14.5px] font-semibold transition-colors"
+              >
+                <span>{t('hero.startBtn')}</span>
+                <ArrowRight className="w-4 h-4" />
+              </Link>
+              <Link
+                to="/how-it-works"
+                className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-[10px] bg-parchment-50 hover:bg-white border border-parchment-400 text-parchment-900 text-[14.5px] font-semibold transition-colors"
+              >
+                <span>{t('hero.exploreBtn')}</span>
+              </Link>
             </div>
-            <h3 className="font-serif font-bold text-lg text-plum-900">
-              Empowering Clinicians
-            </h3>
-            <p className="text-xs text-slate-600 leading-relaxed">
-              Instead of relying on memory during a 15-minute consultation, provide your gynecologist
-              with verified dates, symptom frequency, and structured lab records.
-            </p>
-          </div>
-        </div>
-      </section>
-
-      {/* Section 2: One Connected Health Profile */}
-      <section className="bg-white py-20 border-y border-ivory-300">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
-            <div className="space-y-6">
-              <span className="text-xs font-bold uppercase tracking-wider text-plum-700">
-                Connected Architecture
+            <div className="flex flex-wrap gap-x-6 gap-y-2 pt-3 text-[13px] text-parchment-700">
+              <span className="inline-flex items-center gap-2">
+                <span className="w-2 h-2 rounded-full bg-sage-500" />
+                2023 clinical guideline aligned
               </span>
-              <h2 className="font-serif text-3xl sm:text-4xl font-bold text-plum-900">
-                One Unified Health Profile. All Your Records in Sync.
-              </h2>
-              <p className="text-sm text-slate-600 leading-relaxed">
-                Traditional period trackers only record bleeding. CycleAware unites your full hormonal health ecosystem into a single chronological stream:
-              </p>
-
-              <div className="space-y-3 text-xs">
-                {[
-                  { title: 'Menstrual History', desc: 'Accurate cycle lengths, bleeding duration, and spotting markers.' },
-                  { title: 'Symptom Journal', desc: 'Categorized severity logs for skin, hair, metabolic, and wellbeing changes.' },
-                  { title: 'Physiological Markers', desc: 'Weight, BMI context, waist circumference, sleep, and resting heart rate.' },
-                  { title: 'Clinical Laboratory Records', desc: 'Testosterone, Free Androgen Index, AMH, TSH, Fasting Glucose.' }
-                ].map((item, idx) => (
-                  <div key={idx} className="flex items-start gap-3 p-3 bg-ivory-50 rounded-xl border border-ivory-200">
-                    <CheckCircle2 className="w-4 h-4 text-plum-800 flex-shrink-0 mt-0.5" />
-                    <div>
-                      <strong className="text-plum-900 block">{item.title}</strong>
-                      <span className="text-slate-500">{item.desc}</span>
-                    </div>
-                  </div>
-                ))}
-              </div>
-            </div>
-
-            {/* Visual Box */}
-            <div className="bg-ivory-50 rounded-3xl p-8 border border-ivory-300 space-y-4">
-              <div className="text-xs font-bold text-plum-900 uppercase tracking-wider mb-2">
-                Multi-Domain Correlation View
-              </div>
-              <div className="space-y-3">
-                <div className="bg-white p-3.5 rounded-xl border border-ivory-200 text-xs flex justify-between items-center">
-                  <div>
-                    <div className="font-bold text-plum-900">Cycle Length Variability</div>
-                    <div className="text-[11px] text-slate-500">Std deviation +/- 8.5 days across 5 cycles</div>
-                  </div>
-                  <span className="text-[10px] font-bold px-2 py-1 rounded bg-rose-50 text-rose-700">Irregular</span>
-                </div>
-                <div className="bg-white p-3.5 rounded-xl border border-ivory-200 text-xs flex justify-between items-center">
-                  <div>
-                    <div className="font-bold text-plum-900">Skin & Hair Indicators</div>
-                    <div className="text-[11px] text-slate-500">Persistent cystic acne & chin hirsutism logged</div>
-                  </div>
-                  <span className="text-[10px] font-bold px-2 py-1 rounded bg-plum-50 text-plum-700">Elevated</span>
-                </div>
-                <div className="bg-white p-3.5 rounded-xl border border-ivory-200 text-xs flex justify-between items-center">
-                  <div>
-                    <div className="font-bold text-plum-900">Metabolic Indicator</div>
-                    <div className="text-[11px] text-slate-500">Waist: 86cm (Threshold &ge; 80cm for South Asian women)</div>
-                  </div>
-                  <span className="text-[10px] font-bold px-2 py-1 rounded bg-rose-50 text-rose-700">Watch</span>
-                </div>
-                <div className="bg-white p-3.5 rounded-xl border border-ivory-200 text-xs flex justify-between items-center">
-                  <div>
-                    <div className="font-bold text-plum-900">Differential Labs Excluded</div>
-                    <div className="text-[11px] text-slate-500">Normal TSH (2.4 mIU/L) & Prolactin (12.5 ng/mL)</div>
-                  </div>
-                  <span className="text-[10px] font-bold px-2 py-1 rounded bg-sage-50 text-sage-700">Normal</span>
-                </div>
-              </div>
+              <span className="inline-flex items-center gap-2">
+                <span className="w-2 h-2 rounded-full bg-sage-500" />
+                Consent-first · DPDP Act 2023
+              </span>
             </div>
           </div>
-        </div>
-      </section>
 
-      {/* Section 6: How It Works 5 Steps */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="text-center max-w-2xl mx-auto space-y-3 mb-16">
-          <span className="text-xs font-bold uppercase tracking-wider text-plum-700">
-            Simple 5-Step Process
-          </span>
-          <h2 className="font-serif text-3xl sm:text-4xl font-bold text-plum-900">
-            How CycleAware Works
-          </h2>
-          <p className="text-slate-600 text-sm">
-            Empowering your personal health journey with transparency and medical responsibility.
-          </p>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-5 gap-4">
-          {[
-            { step: '01', title: 'Create Profile', desc: 'Set up your age, menarche background, and privacy consent preferences.' },
-            { step: '02', title: 'Track Cycles', desc: 'Log period dates, flow intensity, and spotting as cycles occur.' },
-            { step: '03', title: 'Record Symptoms', desc: 'Note skin, hair, sleep, and metabolic changes whenever noticed.' },
-            { step: '04', title: 'Review Trends', desc: 'Explore statistical variations and evidence-informed pattern flags.' },
-            { step: '05', title: 'Share with Doctor', desc: 'Generate PDF reports or share direct read-only access with your clinician.' }
-          ].map((item, idx) => (
-            <div key={idx} className="bg-white p-5 rounded-2xl border border-ivory-300 shadow-subtle space-y-3 flex flex-col justify-between">
-              <div>
-                <span className="font-serif text-2xl font-bold text-lavender-400 block mb-1">
-                  {item.step}
+          {/* Bespoke Longitudinal Record Preview (Single flat surface) */}
+          <div className="lg:col-span-6">
+            <div className="bg-white rounded-[16px] border border-parchment-300 shadow-surface p-6 sm:p-8 space-y-5">
+              <div className="flex flex-wrap items-baseline justify-between gap-2">
+                <span className="text-[11px] font-semibold uppercase tracking-[0.08em] text-parchment-600">
+                  Illustrative Record · 6 Cycles
                 </span>
-                <h3 className="font-serif font-bold text-base text-plum-900 mb-1">
-                  {item.title}
-                </h3>
-                <p className="text-xs text-slate-500 leading-relaxed">
-                  {item.desc}
+                <span className="text-[12px] font-medium text-sage-700">
+                  Typical band: 21–35 days
+                </span>
+              </div>
+
+              <h2 className="font-serif text-[24px] sm:text-[26px] font-medium text-parchment-900 leading-snug">
+                Day 18 · Longer intervals observed
+              </h2>
+
+              <CycleCadenceChart points={sampleCadence} height={192} />
+
+              <div className="pt-4 border-t border-parchment-200 space-y-1.5">
+                <p className="text-[13px] font-semibold text-parchment-900">
+                  Plain-language observation
+                </p>
+                <p className="text-[14px] text-parchment-700 leading-relaxed">
+                  Five of the last six cycles ran longer than 35 days. Consider bringing this summary to your next checkup.
                 </p>
               </div>
+
+              <div className="pt-3 border-t border-parchment-200 flex flex-wrap items-center justify-between gap-2 text-[12.5px] text-parchment-600">
+                <span>Next expected window: 18–26 days</span>
+                <Link to="/clinician" className="font-semibold text-cypress-600 hover:text-cypress-700">
+                  View physician desk &rarr;
+                </Link>
+              </div>
             </div>
-          ))}
+          </div>
         </div>
       </section>
 
-      {/* Section 7: FAQs */}
-      <section className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="text-center space-y-3 mb-12">
-          <h2 className="font-serif text-3xl font-bold text-plum-900">
-            Frequently Asked Questions
-          </h2>
-        </div>
+      {/* Ruled Editorial Columns (Zero card-border soup) */}
+      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 border-t border-parchment-300">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-10 lg:gap-12">
+          <div className="space-y-3">
+            <span className="font-serif italic text-[17px] text-terracotta-500 block">01</span>
+            <h3 className="font-serif text-[23px] font-medium text-parchment-900">
+              Longitudinal by design
+            </h3>
+            <p className="text-[14.5px] text-parchment-700 leading-relaxed">
+              One late period rarely tells the full story. Track drift, bleeding span, and variability across 3, 6, and 12 consecutive cycles.
+            </p>
+          </div>
 
-        <div className="space-y-4 text-xs">
-          {[
-            {
-              q: "Does CycleAware diagnose PCOS, PCOD, or PMOS?",
-              a: "No. CycleAware is strictly an early-pattern identification and health monitoring tool. A definitive diagnosis requires comprehensive clinical evaluation by a qualified doctor, physical examination, and selective hormonal testing or ultrasound."
-            },
-            {
-              q: "What is the difference between PCOS, PCOD, and PMOS?",
-              a: "PCOD is a widely used colloquial term in India, while PCOS has been the established historical international term. On 12 May 2026, international consensus introduced 'PMOS' (Polycystic Metabolic Ovarian Syndrome) to emphasize the metabolic and endocrine nature of the condition rather than ovarian morphology alone. They refer to the same clinical spectrum."
-            },
-            {
-              q: "Can adolescents use CycleAware?",
-              a: "Yes, but with strict clinical safeguards. In young women within 1–3 years of menarche, irregular periods are often a normal part of pubertal transition. International guidelines caution against using ultrasound or AMH for diagnosis in adolescents. CycleAware provides age-appropriate guidance and does not apply adult diagnostic thresholds to minors."
-            },
-            {
-              q: "Who can see my personal health records?",
-              a: "Only you. Clinicians can only view your records if you generate a secure access code and explicitly grant them time-limited access. You can revoke access at any time with a single click."
-            }
-          ].map((faq, i) => (
-            <div key={i} className="bg-white p-5 rounded-xl border border-ivory-300 space-y-2">
-              <h3 className="font-bold text-sm text-plum-900">{faq.q}</h3>
-              <p className="text-slate-600 leading-relaxed">{faq.a}</p>
-            </div>
-          ))}
+          <div className="space-y-3 md:border-l md:border-parchment-300 md:pl-10">
+            <span className="font-serif italic text-[17px] text-terracotta-500 block">02</span>
+            <h3 className="font-serif text-[23px] font-medium text-parchment-900">
+              Calm, body-neutral clarity
+            </h3>
+            <p className="text-[14.5px] text-parchment-700 leading-relaxed">
+              No alarmist risk scores, no weight shaming, and no jargon. Every summary is written in honest, supportive everyday language.
+            </p>
+          </div>
+
+          <div className="space-y-3 md:border-l md:border-parchment-300 md:pl-10">
+            <span className="font-serif italic text-[17px] text-terracotta-500 block">03</span>
+            <h3 className="font-serif text-[23px] font-medium text-parchment-900">
+              Ready for your physician
+            </h3>
+            <p className="text-[14.5px] text-parchment-700 leading-relaxed">
+              Share a structured, time-limited health history with your gynecologist — and revoke access whenever you choose.
+            </p>
+          </div>
         </div>
       </section>
 
-      {/* Section 8: Final CTA Banner */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-12">
-        <div className="bg-plum-900 text-ivory-100 rounded-3xl p-8 sm:p-12 text-center space-y-6 relative overflow-hidden">
-          <h2 className="font-serif text-3xl sm:text-4xl font-bold text-white max-w-2xl mx-auto">
-            Take Control of Your Hormonal Wellbeing Today
-          </h2>
-          <p className="text-sm sm:text-base text-ivory-200 max-w-xl mx-auto">
-            Join women tracking their health with evidence-informed clarity, robust privacy protections, and seamless clinician collaboration.
+      {/* Dual-Experience Showcase (Distinct Patient vs Doctor Design) */}
+      <section className="bg-parchment-50 border-y border-parchment-300 py-20">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
+          <div className="max-w-2xl space-y-3">
+            <p className="text-[12px] font-semibold uppercase tracking-[0.12em] text-cypress-600">
+              Two purpose-built workspaces
+            </p>
+            <h2 className="font-serif text-[32px] sm:text-[38px] leading-[1.15] font-medium text-parchment-900">
+              Simple for you. Thorough for your doctor.
+            </h2>
+          </div>
+
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+            <div className="bg-white rounded-[14px] border border-parchment-300 p-7 sm:p-8 space-y-5">
+              <div className="flex items-center justify-between gap-2">
+                <span className="text-[11px] font-semibold uppercase tracking-[0.08em] text-terracotta-600">
+                  For Patients &amp; Members
+                </span>
+                <span className="text-[12px] text-parchment-600">Plain language</span>
+              </div>
+              <h3 className="font-serif text-[26px] font-medium text-parchment-900">
+                Your quiet personal record
+              </h3>
+              <ul className="space-y-3 text-[14.5px] text-parchment-700 border-t border-parchment-200 pt-5">
+                <li className="flex gap-3"><span className="text-terracotta-500 font-semibold">—</span>Calendar tracking, flow logs, and flexible prediction windows</li>
+                <li className="flex gap-3"><span className="text-terracotta-500 font-semibold">—</span>Quick phase check-ins and voice-assisted symptom logging</li>
+                <li className="flex gap-3"><span className="text-terracotta-500 font-semibold">—</span>Body-neutral display toggle and full data export or erasure</li>
+              </ul>
+              <Link to="/register" className="inline-flex items-center gap-1.5 text-[14px] font-semibold text-cypress-600 hover:text-cypress-700 pt-1">
+                Create a personal account <ArrowRight className="w-4 h-4" />
+              </Link>
+            </div>
+
+            <div className="bg-cypress-800 text-white rounded-[8px] border border-cypress-700 p-7 sm:p-8 space-y-5">
+              <div className="flex items-center justify-between gap-2">
+                <span className="text-[11px] font-semibold uppercase tracking-[0.08em] text-cypress-300">
+                  For Gynecologists &amp; Clinicians
+                </span>
+                <span className="text-[12px] font-mono text-cypress-300">High density</span>
+              </div>
+              <h3 className="font-serif text-[26px] font-medium text-white">
+                The clinical review workbench
+              </h3>
+              <ul className="space-y-3 text-[14.5px] text-cypress-100 border-t border-cypress-700 pt-5">
+                <li className="flex gap-3"><span className="text-terracotta-300 font-semibold">—</span>2023 Rotterdam criteria matrix &amp; differential exclusion checklist</li>
+                <li className="flex gap-3"><span className="text-terracotta-300 font-semibold">—</span>Longitudinal cycle drift, Asian-Indian metabolic thresholds, lab timing</li>
+                <li className="flex gap-3"><span className="text-terracotta-300 font-semibold">—</span>Dedicated encounter notes separated from patient-entered records</li>
+              </ul>
+              <Link to="/clinician" className="inline-flex items-center gap-1.5 text-[14px] font-semibold text-terracotta-200 hover:text-white pt-1">
+                Open clinician portal <ArrowRight className="w-4 h-4" />
+              </Link>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Five-Step Horizontal Process */}
+      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
+        <div className="max-w-2xl space-y-3 mb-12">
+          <p className="text-[12px] font-semibold uppercase tracking-[0.12em] text-cypress-600">
+            How it works
           </p>
-          <div className="pt-2 flex flex-col sm:flex-row justify-center gap-3">
+          <h2 className="font-serif text-[32px] sm:text-[36px] font-medium text-parchment-900">
+            Five calm steps from first log to consultation
+          </h2>
+        </div>
+
+        <ol className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-8 border-t border-parchment-300 pt-8">
+          {[
+            { n: '01', t: 'Build your profile', d: 'Set age context, menarche history, and privacy choices.' },
+            { n: '02', t: 'Log your cycles', d: 'Record start dates, end dates, and flow intensity.' },
+            { n: '03', t: 'Note changes', d: 'Track skin, hair, energy, sleep, or lab results over time.' },
+            { n: '04', t: 'Review patterns', d: 'Read clear summaries grounded in multi-cycle history.' },
+            { n: '05', t: 'Share selectively', d: 'Export a PDF or grant temporary doctor access.' },
+          ].map((s) => (
+            <li key={s.n} className="space-y-2">
+              <span className="font-mono text-[12px] font-semibold text-terracotta-600">{s.n}</span>
+              <h3 className="font-serif text-[19px] font-medium text-parchment-900">{s.t}</h3>
+              <p className="text-[13.5px] text-parchment-700 leading-relaxed">{s.d}</p>
+            </li>
+          ))}
+        </ol>
+      </section>
+
+      {/* Hairline FAQ Accordion */}
+      <section className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+        <h2 className="font-serif text-[30px] sm:text-[34px] font-medium text-parchment-900 mb-8">
+          Common questions
+        </h2>
+        <div className="divide-y divide-parchment-300 border-y border-parchment-300">
+          {faqs.map((faq, idx) => {
+            const isOpen = openFaq === idx
+            return (
+              <div key={faq.q}>
+                <button
+                  type="button"
+                  onClick={() => setOpenFaq(isOpen ? null : idx)}
+                  aria-expanded={isOpen}
+                  className="w-full py-5 flex items-center justify-between gap-4 text-left"
+                >
+                  <span className="text-[16px] font-semibold text-parchment-900">{faq.q}</span>
+                  <ChevronDown
+                    className={`w-4 h-4 text-parchment-600 shrink-0 transition-transform duration-200 ${
+                      isOpen ? 'rotate-180' : ''
+                    }`}
+                  />
+                </button>
+                {isOpen && (
+                  <p className="pb-5 text-[14.5px] text-parchment-700 leading-relaxed pr-8">
+                    {faq.a}
+                  </p>
+                )}
+              </div>
+            )
+          })}
+        </div>
+      </section>
+
+      {/* Calm Closing Callout */}
+      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-12 pb-8">
+        <div className="bg-cypress-700 text-white rounded-[16px] px-6 py-12 sm:px-14 sm:py-16 flex flex-col lg:flex-row lg:items-center justify-between gap-8">
+          <div className="max-w-xl space-y-3">
+            <h2 className="font-serif text-[30px] sm:text-[36px] font-medium text-white leading-tight">
+              Start a clearer record of your health today.
+            </h2>
+            <p className="text-[15.5px] text-cypress-100 leading-relaxed">
+              Private by default, designed for everyday clarity, and built to support more productive conversations with your doctor.
+            </p>
+          </div>
+          <div className="flex flex-wrap gap-3 shrink-0">
             <Link
               to="/register"
-              className="px-6 py-3.5 bg-rose-500 hover:bg-rose-600 text-white rounded-xl text-sm font-semibold shadow-card transition-all"
+              className="px-6 py-3.5 rounded-[10px] bg-white hover:bg-parchment-100 text-cypress-800 text-[14.5px] font-semibold transition-colors"
             >
-              Get Started with CycleAware
+              Get started
             </Link>
             <Link
               to="/education"
-              className="px-6 py-3.5 bg-plum-800 hover:bg-plum-700 text-ivory-100 border border-plum-700 rounded-xl text-sm font-semibold transition-all"
+              className="px-6 py-3.5 rounded-[10px] border border-cypress-400 hover:bg-cypress-600 text-white text-[14.5px] font-semibold transition-colors"
             >
-              Read Health Education Guides
+              Read health guides
             </Link>
           </div>
         </div>
@@ -362,4 +299,3 @@ export const LandingPage: React.FC = () => {
     </div>
   )
 }
-

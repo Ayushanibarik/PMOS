@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 900" width="1440" height="900" font-family="Source Sans 3, system-ui, sans-serif">
+  <!-- Iteration 1: Single-column stacked clinician dashboard -->
+  <rect width="1440" height="900" fill="#F2F5F5"/>
+  <rect x="0" y="0" width="1440" height="56" fill="#0F2C2B"/>
+  <text x="32" y="34" font-family="Newsreader, Georgia, serif" font-size="19" fill="#FFFFFF">CycleAware Clinical</text>
+
+  <g transform="translate(32, 84)">
+    <rect width="1376" height="84" rx="8" fill="#FFFFFF" stroke="#CFD7D7"/>
+    <text x="24" y="36" font-size="18" font-weight="600" fill="#131919">Aanya Sharma · 26y · Menarche 13y (Gyn age 13y)</text>
+    <text x="24" y="60" font-size="13" fill="#485353">Consent active until 2027-01-15 · Scope: Full record</text>
+
+    <!-- Full-width tabs -->
+    <text x="0" y="122" font-size="13" font-weight="600" fill="#1B4D4B">Diagnostic Matrix</text>
+    <text x="150" y="122" font-size="13" fill="#637070">Cycle Analytics</text>
+    <text x="280" y="122" font-size="13" fill="#637070">Metabolic</text>
+    <text x="380" y="122" font-size="13" fill="#637070">Biomarkers</text>
+    <text x="490" y="122" font-size="13" fill="#637070">Labs</text>
+    <text x="560" y="122" font-size="13" fill="#637070">Notes</text>
+    <line x1="0" y1="136" x2="1376" y2="136" stroke="#CFD7D7"/>
+
+    <rect y="160" width="1376" height="240" rx="8" fill="#FFFFFF" stroke="#CFD7D7"/>
+    <text x="24" y="196" font-size="15" font-weight="600" fill="#131919">Rotterdam Criteria Matrix (3 wide cards)</text>
+
+    <rect y="424" width="1376" height="240" rx="8" fill="#FFFFFF" stroke="#CFD7D7"/>
+    <text x="24" y="460" font-size="15" font-weight="600" fill="#131919">Feature Attribution &amp; Differential Exclusions</text>
+  </g>
+
+  <rect x="0" y="836" width="1440" height="64" fill="#FCF5F3"/>
+  <line x1="0" y1="836" x2="1440" y2="836" stroke="#EED1C8"/>
+  <text x="32" y="873" font-size="13" font-weight="600" fill="#7D3629">V1 CRITIQUE → Going back and forth to the roster hides context; wasted horizontal width on 1440px; physicians need a persistent master-detail patient list + pinned right clinical vitals rail.</text>
+</svg>

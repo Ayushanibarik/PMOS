@@ -52,7 +52,7 @@ export const App: React.FC = () => {
   }
 
   if (loading) {
-    return <div className="min-h-screen bg-ivory-100 flex items-center justify-center text-xs text-slate-400">Loading CycleAware...</div>
+    return <div className="min-h-screen bg-parchment-100 flex items-center justify-center text-xs text-slate-400">Loading CycleAware...</div>
   }
 
   return (
@@ -90,10 +90,10 @@ export const App: React.FC = () => {
       </Route>
 
       {/* Clinician Portal Shell */}
-      <Route path="/clinician" element={<ClinicianDashboard />} />
+      <Route path="/clinician" element={<ClinicianDashboard user={user} onLogout={handleLogout} />} />
 
       {/* Admin Portal Shell */}
-      <Route path="/admin" element={<AdminDashboard />} />
+      <Route path="/admin" element={<AdminDashboard user={user} onLogout={handleLogout} />} />
 
       {/* Fallback */}
       <Route path="*" element={<Navigate to="/" replace />} />

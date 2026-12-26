@@ -346,13 +346,22 @@ def get_authorized_patient_detail(
     ))
     db.commit()
 
+    def _serialize(row):
+        if row is None:
+            return None
+        return {
+            c.name: (val.isoformat() if hasattr(val, "isoformat") else val)
+            for c in row.__table__.columns
+            for val in (getattr(row, c.name),)
+        }
+
     return {
         "patient": {
             "id": patient.id,
             "full_name": patient.full_name,
             "email": patient.email,
         },
-        "profile": profile,
+        "profile": _serialize(profile),
         "analytics": analytics,
         "summaries": summaries,
         "beta_drift": beta_drift,
@@ -362,11 +371,11 @@ def get_authorized_patient_detail(
         "asian_indian_metabolic": asian_indian_metabolic,
         "rotterdam_assessment": rotterdam_assessment,
         "tree_shap": tree_shap,
-        "periods": periods,
-        "symptoms": symptoms,
-        "measurements": measurements,
-        "labs": labs,
-        "clinician_notes": notes
+        "periods": [_serialize(p) for p in periods],
+        "symptoms": [_serialize(s) for s in symptoms],
+        "measurements": [_serialize(m) for m in measurements],
+        "labs": [_serialize(l) for l in labs],
+        "clinician_notes": [_serialize(n) for n in notes]
     }
 
 @router.post("/notes", response_model=ClinicianNoteResponse, status_code=status.HTTP_201_CREATED)

@@ -17,7 +17,7 @@ export const MedicalDisclaimerPage: React.FC = () => {
         </p>
       </div>
 
-      <div className="bg-white p-6 sm:p-8 rounded-3xl border border-ivory-300 shadow-subtle space-y-6 text-xs sm:text-sm text-slate-600 leading-relaxed">
+      <div className="bg-white p-6 sm:p-8 rounded-[16px] border border-parchment-300 shadow-subtle space-y-6 text-xs sm:text-sm text-slate-600 leading-relaxed">
         <div className="p-4 bg-rose-50 border border-rose-200 rounded-2xl text-xs space-y-2">
           <h2 className="font-bold text-rose-900 flex items-center gap-1.5 text-sm">
             <AlertTriangle className="w-4 h-4 text-rose-600 flex-shrink-0" />
@@ -46,7 +46,7 @@ export const MedicalDisclaimerPage: React.FC = () => {
           </ol>
         </section>
 
-        <section className="space-y-3 pt-4 border-t border-ivory-200">
+        <section className="space-y-3 pt-4 border-t border-parchment-200">
           <h3 className="font-serif font-bold text-base text-plum-900">
             2. Medical Device Regulatory Context (CDSCO & SaMD)
           </h3>
@@ -55,7 +55,7 @@ export const MedicalDisclaimerPage: React.FC = () => {
           </p>
         </section>
 
-        <section className="space-y-3 pt-4 border-t border-ivory-200">
+        <section className="space-y-3 pt-4 border-t border-parchment-200">
           <h3 className="font-serif font-bold text-base text-plum-900">
             3. Emergency Care Warning
           </h3>

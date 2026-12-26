@@ -11,7 +11,7 @@ interface PublicLayoutProps {
 
 export const PublicLayout: React.FC<PublicLayoutProps> = ({ user, onLogout }) => {
   return (
-    <div className="min-h-screen flex flex-col bg-ivory-100">
+    <div className="min-h-screen flex flex-col bg-parchment-100 text-parchment-900">
       <MedicalDisclaimerBanner />
       <Navbar user={user} onLogout={onLogout} />
       <main className="flex-1">
@@ -21,4 +21,3 @@ export const PublicLayout: React.FC<PublicLayoutProps> = ({ user, onLogout }) =>
     </div>
   )
 }
-

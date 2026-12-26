@@ -1,5 +1,5 @@
 import React, { useState } from 'react'
-import { AlertTriangle, X, ShieldAlert } from 'lucide-react'
+import { X } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 
 export const MedicalDisclaimerBanner: React.FC = () => {
@@ -9,20 +9,17 @@ export const MedicalDisclaimerBanner: React.FC = () => {
   if (dismissed) return null
 
   return (
-    <div className="bg-plum-900 text-ivory-100 px-4 py-2 text-xs border-b border-plum-700">
+    <div className="bg-parchment-200 border-b border-parchment-300 text-parchment-700 px-4 py-1.5 text-[12px]">
       <div className="max-w-7xl mx-auto flex items-center justify-between gap-3">
-        <div className="flex items-center gap-2">
-          <ShieldAlert className="w-4 h-4 text-rose-300 flex-shrink-0" />
-          <span>
-            <strong className="text-rose-200">Medical Safety Notice:</strong>{' '}
-            {t('safety.bannerText')}
-          </span>
-        </div>
+        <p className="flex-1 text-center leading-snug">
+          <span className="font-semibold text-parchment-900">Health notice:</span>{' '}
+          Non-diagnostic personal record &amp; early-pattern monitoring — always consult a qualified gynecologist or endocrinologist.
+        </p>
         <button
+          type="button"
           onClick={() => setDismissed(true)}
-          className="text-ivory-200 hover:text-white p-1 transition-colors"
-          title="Dismiss notification"
-          aria-label="Dismiss disclaimer"
+          className="text-parchment-600 hover:text-parchment-900 p-1 rounded shrink-0 transition-colors"
+          aria-label="Dismiss medical notice"
         >
           <X className="w-3.5 h-3.5" />
         </button>
@@ -30,4 +27,3 @@ export const MedicalDisclaimerBanner: React.FC = () => {
     </div>
   )
 }
-

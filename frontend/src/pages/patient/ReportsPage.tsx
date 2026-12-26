@@ -5,7 +5,7 @@ export const ReportsPage: React.FC = () => {
   return (
     <div className="space-y-8 text-left max-w-4xl mx-auto">
       {/* Header */}
-      <div className="bg-white p-6 rounded-3xl border border-ivory-300 shadow-subtle space-y-1">
+      <div className="bg-white p-6 rounded-[16px] border border-parchment-300 shadow-subtle space-y-1">
         <h1 className="font-serif text-2xl font-bold text-plum-900">
           Health Reports & Data Portability
         </h1>
@@ -15,8 +15,8 @@ export const ReportsPage: React.FC = () => {
       </div>
 
       {/* PDF Report Card */}
-      <div className="bg-white p-6 sm:p-8 rounded-3xl border border-ivory-300 shadow-subtle space-y-5">
-        <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 pb-4 border-b border-ivory-200">
+      <div className="bg-white p-6 sm:p-8 rounded-[16px] border border-parchment-300 shadow-subtle space-y-5">
+        <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 pb-4 border-b border-parchment-200">
           <div className="flex items-center gap-3">
             <div className="w-10 h-10 rounded-2xl bg-plum-50 text-plum-800 flex items-center justify-center">
               <FileText className="w-5 h-5" />
@@ -70,7 +70,7 @@ export const ReportsPage: React.FC = () => {
       </div>
 
       {/* CSV Export Card */}
-      <div className="bg-white p-6 sm:p-8 rounded-3xl border border-ivory-300 shadow-subtle space-y-4">
+      <div className="bg-white p-6 sm:p-8 rounded-[16px] border border-parchment-300 shadow-subtle space-y-4">
         <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
           <div className="flex items-center gap-3">
             <div className="w-10 h-10 rounded-2xl bg-sage-50 text-sage-700 flex items-center justify-center">
@@ -90,7 +90,7 @@ export const ReportsPage: React.FC = () => {
             href="/api/v1/reports/export/csv"
             target="_blank"
             rel="noreferrer"
-            className="flex items-center gap-2 px-5 py-2.5 bg-ivory-100 hover:bg-ivory-200 border border-ivory-300 text-slate-700 rounded-xl text-xs font-semibold transition-all"
+            className="flex items-center gap-2 px-5 py-2.5 bg-parchment-100 hover:bg-ivory-200 border border-parchment-300 text-slate-700 rounded-xl text-xs font-semibold transition-all"
           >
             <Download className="w-4 h-4 text-plum-700" />
             <span>Download CSV</span>

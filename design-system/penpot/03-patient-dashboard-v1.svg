@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 900" width="1440" height="900" font-family="Source Sans 3, system-ui, sans-serif">
+  <!-- Iteration 1: Patient dashboard before flattening & focal cycle arc -->
+  <rect width="1440" height="900" fill="#F6F4EF"/>
+  <rect x="0" y="0" width="232" height="900" fill="#FFFFFF"/>
+  <line x1="232" y1="0" x2="232" y2="900" stroke="#E2DDD2"/>
+  <text x="28" y="40" font-family="Newsreader, Georgia, serif" font-size="21" fill="#1C2321">CycleAware</text>
+  <rect x="16" y="74" width="200" height="36" rx="8" fill="#1B4D4B"/>
+  <text x="32" y="97" font-size="13" font-weight="600" fill="#FFFFFF">Overview</text>
+  <text x="32" y="138" font-size="13" fill="#49443D">Cycle Calendar</text>
+  <text x="32" y="172" font-size="13" fill="#49443D">Symptom Journal</text>
+  <text x="32" y="206" font-size="13" fill="#49443D">Health Measurements</text>
+  <text x="32" y="240" font-size="13" fill="#49443D">Lab Reports</text>
+
+  <!-- Content V1: 4 identical KPI cards + bar chart box -->
+  <g transform="translate(272, 48)">
+    <text x="0" y="30" font-family="Newsreader, Georgia, serif" font-size="28" fill="#1C2321">Good morning, Aanya</text>
+    <g transform="translate(0, 62)">
+      <rect width="265" height="96" rx="12" fill="#FFFFFF" stroke="#E2DDD2"/>
+      <text x="20" y="32" font-size="11" fill="#666056">CYCLES LOGGED</text>
+      <text x="20" y="70" font-size="30" font-weight="600" fill="#1C2321">6</text>
+
+      <rect x="285" width="265" height="96" rx="12" fill="#FFFFFF" stroke="#E2DDD2"/>
+      <text x="305" y="32" font-size="11" fill="#666056">AVERAGE LENGTH</text>
+      <text x="305" y="70" font-size="30" font-weight="600" fill="#1C2321">42d</text>
+
+      <rect x="570" width="265" height="96" rx="12" fill="#FFFFFF" stroke="#E2DDD2"/>
+      <text x="590" y="32" font-size="11" fill="#666056">VARIATION</text>
+      <text x="590" y="70" font-size="30" font-weight="600" fill="#1C2321">±5.8d</text>
+
+      <rect x="855" width="265" height="96" rx="12" fill="#FFFFFF" stroke="#E2DDD2"/>
+      <text x="875" y="32" font-size="11" fill="#666056">OUTSIDE RANGE</text>
+      <text x="875" y="70" font-size="30" font-weight="600" fill="#B85A48">4</text>
+    </g>
+
+    <rect x="0" y="186" width="1120" height="290" rx="14" fill="#FFFFFF" stroke="#E2DDD2"/>
+    <text x="24" y="224" font-family="Newsreader, Georgia, serif" font-size="20" fill="#1C2321">Recent cycle lengths</text>
+    <rect x="24" y="502" width="1120" height="230" rx="14" fill="#FFFFFF" stroke="#E2DDD2"/>
+    <text x="24" y="540" font-family="Newsreader, Georgia, serif" font-size="20" fill="#1C2321">Your health overview</text>
+    <text x="24" y="572" font-size="14" fill="#49443D">Summary card stacked below — too tall above the fold.</text>
+  </g>
+
+  <rect x="0" y="836" width="1440" height="64" fill="#FCF5F3"/>
+  <line x1="0" y1="836" x2="1440" y2="836" stroke="#EED1C8"/>
+  <text x="40" y="873" font-size="13" font-weight="600" fill="#7D3629">V1 CRITIQUE → Flat 4-KPI-card row looks generic &amp; cold; doesn't answer "Where am I in my cycle today?" at a glance; sidebar has 11 ungrouped links; missing supportive calm check-in focal point.</text>
+</svg>

@@ -1,133 +1,68 @@
 import React from 'react'
 import { Link } from 'react-router-dom'
-import { Heart, ShieldCheck, FileText, Lock } from 'lucide-react'
+import { BrandMark } from './BrandMark'
 
 export const Footer: React.FC = () => {
   return (
-    <footer className="bg-white border-t border-ivory-200 mt-20 pt-12 pb-8 text-xs text-slate-500">
+    <footer className="bg-parchment-50 border-t border-parchment-300 mt-20 pt-14 pb-10 text-[13px] text-parchment-700">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 md:grid-cols-4 gap-8 pb-10 border-b border-ivory-200">
-          {/* Col 1: Brand & Purpose */}
-          <div className="space-y-3">
-            <div className="flex items-center gap-2">
-              <div className="w-7 h-7 rounded-lg bg-plum-800 text-ivory-100 flex items-center justify-center">
-                <Heart className="w-4 h-4 text-rose-300 fill-rose-300/30" />
-              </div>
-              <span className="font-serif font-bold text-lg text-plum-900">
-                CycleAware
-              </span>
-            </div>
-            <p className="text-slate-500 leading-relaxed text-xs">
-              Women's Hormonal Health Intelligence Platform. Unifying longitudinal menstrual tracking,
-              physiological observations, and transparent clinical guideline analysis.
+        <div className="grid grid-cols-1 md:grid-cols-12 gap-10 pb-10 border-b border-parchment-300">
+          <div className="md:col-span-5 space-y-3">
+            <BrandMark variant="patient" />
+            <p className="text-parchment-600 leading-relaxed max-w-sm">
+              A calm, longitudinal menstrual and hormonal health record built for personal clarity and structured physician collaboration.
             </p>
-            <div className="flex items-center gap-2 text-[11px] text-sage-700 bg-sage-50 px-2.5 py-1 rounded-md border border-sage-100 w-fit">
-              <ShieldCheck className="w-3.5 h-3.5" />
-              <span>India DPDP Act 2023 Compliant</span>
-            </div>
+            <p className="text-[12px] text-sage-700 font-medium inline-flex items-center gap-1.5">
+              <span className="w-2 h-2 rounded-full bg-sage-500" />
+              Consent-first · Aligned with India DPDP Act 2023
+            </p>
           </div>
 
-          {/* Col 2: Health Intelligence */}
-          <div>
-            <h4 className="font-bold text-plum-900 uppercase tracking-wider text-[11px] mb-3">
-              Health Intelligence
+          <div className="md:col-span-2 space-y-2.5">
+            <h4 className="font-sans font-semibold text-[11px] uppercase tracking-[0.07em] text-parchment-600">
+              Guides
             </h4>
             <ul className="space-y-2">
-              <li>
-                <Link to="/education" className="hover:text-plum-800 transition-colors">
-                  Menstrual Biology & Cycles
-                </Link>
-              </li>
-              <li>
-                <Link to="/pcos-pmos-info" className="hover:text-plum-800 transition-colors">
-                  PCOS vs PCOD vs PMOS (2026)
-                </Link>
-              </li>
-              <li>
-                <Link to="/how-it-works" className="hover:text-plum-800 transition-colors">
-                  Longitudinal Health Monitoring
-                </Link>
-              </li>
-              <li>
-                <Link to="/education#guidelines" className="hover:text-plum-800 transition-colors">
-                  2023 International Clinical Guidelines
-                </Link>
-              </li>
+              <li><Link to="/how-it-works" className="hover:text-cypress-600 transition-colors">How it works</Link></li>
+              <li><Link to="/education" className="hover:text-cypress-600 transition-colors">Menstrual health</Link></li>
+              <li><Link to="/pcos-pmos-info" className="hover:text-cypress-600 transition-colors">PCOS, PCOD &amp; PMOS</Link></li>
+              <li><Link to="/about" className="hover:text-cypress-600 transition-colors">About</Link></li>
             </ul>
           </div>
 
-          {/* Col 3: Clinical & Privacy Governance */}
-          <div>
-            <h4 className="font-bold text-plum-900 uppercase tracking-wider text-[11px] mb-3">
-              Governance & Privacy
+          <div className="md:col-span-3 space-y-2.5">
+            <h4 className="font-sans font-semibold text-[11px] uppercase tracking-[0.07em] text-parchment-600">
+              Privacy &amp; Safety
             </h4>
             <ul className="space-y-2">
-              <li>
-                <Link to="/privacy-policy" className="hover:text-plum-800 transition-colors">
-                  Privacy Policy & Data Rights
-                </Link>
-              </li>
-              <li>
-                <Link to="/medical-disclaimer" className="hover:text-plum-800 transition-colors">
-                  Medical Safety & Non-Diagnostic Notice
-                </Link>
-              </li>
-              <li>
-                <Link to="/terms-of-use" className="hover:text-plum-800 transition-colors">
-                  Terms of Service
-                </Link>
-              </li>
-              <li>
-                <Link to="/privacy-policy#dpdp" className="hover:text-plum-800 transition-colors">
-                  Consent Management & Data Erasure
-                </Link>
-              </li>
+              <li><Link to="/privacy-policy" className="hover:text-cypress-600 transition-colors">Privacy policy &amp; rights</Link></li>
+              <li><Link to="/medical-disclaimer" className="hover:text-cypress-600 transition-colors">Medical disclaimer</Link></li>
+              <li><Link to="/terms-of-use" className="hover:text-cypress-600 transition-colors">Terms of use</Link></li>
             </ul>
           </div>
 
-          {/* Col 4: Platform Portals */}
-          <div>
-            <h4 className="font-bold text-plum-900 uppercase tracking-wider text-[11px] mb-3">
-              Access & Portals
+          <div className="md:col-span-2 space-y-2.5">
+            <h4 className="font-sans font-semibold text-[11px] uppercase tracking-[0.07em] text-parchment-600">
+              Portals
             </h4>
             <ul className="space-y-2">
-              <li>
-                <Link to="/login" className="hover:text-plum-800 transition-colors">
-                  Patient Health Dashboard
-                </Link>
-              </li>
-              <li>
-                <Link to="/clinician" className="hover:text-plum-800 transition-colors">
-                  Clinician Review Portal
-                </Link>
-              </li>
-              <li>
-                <Link to="/admin" className="hover:text-plum-800 transition-colors">
-                  Administrator & Model Registry
-                </Link>
-              </li>
-              <li>
-                <a href="/api/v1/health" target="_blank" rel="noreferrer" className="hover:text-plum-800 transition-colors">
-                  API System Status
-                </a>
-              </li>
+              <li><Link to="/login" className="hover:text-cypress-600 transition-colors">Patient record</Link></li>
+              <li><Link to="/clinician" className="hover:text-cypress-600 transition-colors">Clinical workbench</Link></li>
+              <li><Link to="/admin" className="hover:text-cypress-600 transition-colors">Administration</Link></li>
             </ul>
           </div>
         </div>
 
-        {/* Regulatory & Safety Callout */}
-        <div className="pt-6 text-[11px] text-slate-400 space-y-2">
-          <p>
-            <strong>NON-DIAGNOSTIC NOTICE:</strong> CycleAware is designed to assist individuals in maintaining structured records of menstrual and physiological observations. It is not an automated medical diagnostic device, does not provide clinical diagnoses, and does not prescribe medical therapies. Software observations must be reviewed by qualified clinicians in the context of comprehensive history, physical examination, and appropriate laboratory or imaging evaluations.
+        <div className="pt-6 space-y-3 text-[12px] text-parchment-600">
+          <p className="leading-relaxed max-w-4xl">
+            <strong className="text-parchment-900">Non-diagnostic notice:</strong> CycleAware supports personal recordkeeping and structured communication with healthcare professionals. It does not diagnose PCOS, PCOD, or PMOS, and does not replace physical examination, laboratory assays, or clinical judgement.
           </p>
-          <div className="flex flex-col sm:flex-row justify-between items-center gap-2 pt-2 border-t border-ivory-200">
-            <div>
-              &copy; {new Date().getFullYear()} CycleAware Health Technologies. All rights reserved.
-            </div>
-            <div className="flex gap-4">
-              <Link to="/privacy-policy" className="hover:underline">Privacy</Link>
-              <Link to="/terms-of-use" className="hover:underline">Terms</Link>
-              <Link to="/medical-disclaimer" className="hover:underline">Clinical Disclaimer</Link>
+          <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-2 pt-2">
+            <span>&copy; {new Date().getFullYear()} CycleAware Health</span>
+            <div className="flex gap-5">
+              <Link to="/privacy-policy" className="hover:text-parchment-900">Privacy</Link>
+              <Link to="/terms-of-use" className="hover:text-parchment-900">Terms</Link>
+              <Link to="/medical-disclaimer" className="hover:text-parchment-900">Disclaimer</Link>
             </div>
           </div>
         </div>
@@ -135,4 +70,3 @@ export const Footer: React.FC = () => {
     </footer>
   )
 }
-

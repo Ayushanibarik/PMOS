@@ -18,7 +18,7 @@ export const PrivacyPolicyPage: React.FC = () => {
         </p>
       </div>
 
-      <div className="bg-white p-6 sm:p-8 rounded-3xl border border-ivory-300 shadow-subtle space-y-6 text-xs sm:text-sm text-slate-600 leading-relaxed">
+      <div className="bg-white p-6 sm:p-8 rounded-[16px] border border-parchment-300 shadow-subtle space-y-6 text-xs sm:text-sm text-slate-600 leading-relaxed">
         <section className="space-y-3">
           <h2 className="font-serif font-bold text-lg text-plum-900 flex items-center gap-2">
             <Lock className="w-4 h-4 text-plum-800" />
@@ -34,7 +34,7 @@ export const PrivacyPolicyPage: React.FC = () => {
           </ul>
         </section>
 
-        <section className="space-y-3 pt-4 border-t border-ivory-200">
+        <section className="space-y-3 pt-4 border-t border-parchment-200">
           <h2 className="font-serif font-bold text-lg text-plum-900 flex items-center gap-2">
             <FileCheck className="w-4 h-4 text-plum-800" />
             <span>2. Granular, Unbundled Consent</span>
@@ -44,24 +44,24 @@ export const PrivacyPolicyPage: React.FC = () => {
           </p>
         </section>
 
-        <section className="space-y-3 pt-4 border-t border-ivory-200">
+        <section className="space-y-3 pt-4 border-t border-parchment-200">
           <h2 className="font-serif font-bold text-lg text-plum-900 flex items-center gap-2">
             <Trash2 className="w-4 h-4 text-plum-800" />
             <span>3. Your Rights as a Data Principal</span>
           </h2>
           <div className="space-y-2">
-            <div className="p-3 bg-ivory-50 rounded-xl border border-ivory-200">
+            <div className="p-3 bg-parchment-50 rounded-xl border border-parchment-200">
               <strong className="text-plum-900 block">Right to Access and Portability:</strong>
               <span>You can download your entire health record at any time in both structured JSON (machine-readable) and standardized CSV formats via your Privacy Settings page.</span>
             </div>
-            <div className="p-3 bg-ivory-50 rounded-xl border border-ivory-200">
+            <div className="p-3 bg-parchment-50 rounded-xl border border-parchment-200">
               <strong className="text-plum-900 block">Right to Erasure (Account Deletion):</strong>
               <span>When you request account deletion, all associated periods, symptoms, measurements, lab records, and uploaded files are permanently deleted from our database with full cascading removal.</span>
             </div>
           </div>
         </section>
 
-        <section className="space-y-3 pt-4 border-t border-ivory-200">
+        <section className="space-y-3 pt-4 border-t border-parchment-200">
           <h2 className="font-serif font-bold text-lg text-plum-900">
             4. Data Fiduciary & Grievance Redressal
           </h2>

@@ -1,6 +1,6 @@
 import React, { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
-import { Heart, CheckCircle2, ArrowRight, ArrowLeft, ShieldCheck, HelpCircle } from 'lucide-react'
+import { CheckCircle2, ArrowRight, ArrowLeft, ShieldCheck, HelpCircle } from 'lucide-react'
 import { api } from '../../services/api'
 
 export const OnboardingWizard: React.FC = () => {
@@ -18,7 +18,7 @@ export const OnboardingWizard: React.FC = () => {
   const [regularity, setRegularity] = useState('irregular')
   const [typicalLength, setTypicalLength] = useState<number | ''>(35)
   const [bleedingDuration, setBleedingDuration] = useState<number | ''>(5)
-  const [lastPeriodDate, setLastPeriodDate] = useState('2026-10-10')
+  const [lastPeriodDate, setLastPeriodDate] = useState(() => new Date().toISOString().split('T')[0])
   const [experiencesSkipped, setExperiencesSkipped] = useState(true)
 
   // Step 3: Health Context
@@ -96,8 +96,8 @@ export const OnboardingWizard: React.FC = () => {
   }
 
   return (
-    <div className="min-h-screen bg-ivory-100 flex flex-col justify-center py-12 px-4 sm:px-6 lg:px-8">
-      <div className="max-w-xl w-full mx-auto bg-white p-8 rounded-3xl border border-ivory-300 shadow-elevated text-left space-y-6">
+    <div className="min-h-screen bg-parchment-100 flex flex-col justify-center py-12 px-4 sm:px-6 lg:px-8">
+      <div className="max-w-xl w-full mx-auto bg-white p-8 rounded-[16px] border border-parchment-300 shadow-elevated text-left space-y-6">
         {/* Header & Step Indicator */}
         <div className="space-y-3">
           <div className="flex items-center justify-between">
@@ -139,7 +139,7 @@ export const OnboardingWizard: React.FC = () => {
                   max={60}
                   value={age}
                   onChange={(e) => setAge(e.target.value ? Number(e.target.value) : '')}
-                  className="w-full text-xs px-3 py-2 border border-ivory-300 rounded-lg focus:outline-none focus:ring-1 focus:ring-plum-700"
+                  className="w-full text-xs px-3 py-2 border border-parchment-300 rounded-lg focus:outline-none focus:ring-1 focus:ring-plum-700"
                 />
               </div>
 
@@ -153,7 +153,7 @@ export const OnboardingWizard: React.FC = () => {
                   max={20}
                   value={menarcheAge}
                   onChange={(e) => setMenarcheAge(e.target.value ? Number(e.target.value) : '')}
-                  className="w-full text-xs px-3 py-2 border border-ivory-300 rounded-lg focus:outline-none focus:ring-1 focus:ring-plum-700"
+                  className="w-full text-xs px-3 py-2 border border-parchment-300 rounded-lg focus:outline-none focus:ring-1 focus:ring-plum-700"
                 />
               </div>
             </div>
@@ -165,7 +165,7 @@ export const OnboardingWizard: React.FC = () => {
               <select
                 value={country}
                 onChange={(e) => setCountry(e.target.value)}
-                className="w-full text-xs px-3 py-2 border border-ivory-300 rounded-lg focus:outline-none focus:ring-1 focus:ring-plum-700 bg-white"
+                className="w-full text-xs px-3 py-2 border border-parchment-300 rounded-lg focus:outline-none focus:ring-1 focus:ring-plum-700 bg-white"
               >
                 <option value="India">India</option>
                 <option value="United States">United States</option>
@@ -195,7 +195,7 @@ export const OnboardingWizard: React.FC = () => {
               <select
                 value={regularity}
                 onChange={(e) => setRegularity(e.target.value)}
-                className="w-full text-xs px-3 py-2 border border-ivory-300 rounded-lg focus:outline-none focus:ring-1 focus:ring-plum-700 bg-white"
+                className="w-full text-xs px-3 py-2 border border-parchment-300 rounded-lg focus:outline-none focus:ring-1 focus:ring-plum-700 bg-white"
               >
                 <option value="regular">Regular (Arrives within predictable 1-3 day window)</option>
                 <option value="irregular">Irregular (Significant delays, skips, or varying dates)</option>
@@ -214,7 +214,7 @@ export const OnboardingWizard: React.FC = () => {
                   max={120}
                   value={typicalLength}
                   onChange={(e) => setTypicalLength(e.target.value ? Number(e.target.value) : '')}
-                  className="w-full text-xs px-3 py-2 border border-ivory-300 rounded-lg focus:outline-none focus:ring-1 focus:ring-plum-700"
+                  className="w-full text-xs px-3 py-2 border border-parchment-300 rounded-lg focus:outline-none focus:ring-1 focus:ring-plum-700"
                 />
               </div>
 
@@ -228,7 +228,7 @@ export const OnboardingWizard: React.FC = () => {
                   max={14}
                   value={bleedingDuration}
                   onChange={(e) => setBleedingDuration(e.target.value ? Number(e.target.value) : '')}
-                  className="w-full text-xs px-3 py-2 border border-ivory-300 rounded-lg focus:outline-none focus:ring-1 focus:ring-plum-700"
+                  className="w-full text-xs px-3 py-2 border border-parchment-300 rounded-lg focus:outline-none focus:ring-1 focus:ring-plum-700"
                 />
               </div>
             </div>
@@ -241,7 +241,7 @@ export const OnboardingWizard: React.FC = () => {
                 type="date"
                 value={lastPeriodDate}
                 onChange={(e) => setLastPeriodDate(e.target.value)}
-                className="w-full text-xs px-3 py-2 border border-ivory-300 rounded-lg focus:outline-none focus:ring-1 focus:ring-plum-700"
+                className="w-full text-xs px-3 py-2 border border-parchment-300 rounded-lg focus:outline-none focus:ring-1 focus:ring-plum-700"
               />
             </div>
 
@@ -271,7 +271,7 @@ export const OnboardingWizard: React.FC = () => {
             </p>
 
             <div className="space-y-3 text-xs">
-              <div className="p-3 bg-ivory-50 rounded-xl border border-ivory-200 flex items-center justify-between">
+              <div className="p-3 bg-parchment-50 rounded-xl border border-parchment-200 flex items-center justify-between">
                 <div>
                   <span className="font-semibold text-plum-900 block">Prior PCOS / PCOD / PMOS Diagnosis</span>
                   <span className="text-slate-400">Has a doctor previously diagnosed you?</span>
@@ -284,7 +284,7 @@ export const OnboardingWizard: React.FC = () => {
                 />
               </div>
 
-              <div className="p-3 bg-ivory-50 rounded-xl border border-ivory-200 flex items-center justify-between">
+              <div className="p-3 bg-parchment-50 rounded-xl border border-parchment-200 flex items-center justify-between">
                 <div>
                   <span className="font-semibold text-plum-900 block">Hormonal Contraception</span>
                   <span className="text-slate-400">Oral contraceptive pill, hormonal IUD, implant, or patch</span>
@@ -297,7 +297,7 @@ export const OnboardingWizard: React.FC = () => {
                 />
               </div>
 
-              <div className="p-3 bg-ivory-50 rounded-xl border border-ivory-200 flex items-center justify-between">
+              <div className="p-3 bg-parchment-50 rounded-xl border border-parchment-200 flex items-center justify-between">
                 <div>
                   <span className="font-semibold text-plum-900 block">Other Endocrine Conditions</span>
                   <span className="text-slate-400">Thyroid disease, hyperprolactinemia, adrenal disorders</span>
@@ -343,7 +343,7 @@ export const OnboardingWizard: React.FC = () => {
                   className={`p-3 rounded-xl border text-left flex items-center justify-between transition-colors ${
                     selectedSymptoms.includes(s.code)
                       ? 'bg-plum-50 border-plum-300 text-plum-900 font-semibold'
-                      : 'bg-white border-ivory-300 text-slate-600 hover:bg-ivory-50'
+                      : 'bg-white border-parchment-300 text-slate-600 hover:bg-parchment-50'
                   }`}
                 >
                   <span>{s.name}</span>
@@ -377,7 +377,7 @@ export const OnboardingWizard: React.FC = () => {
                 </p>
               </div>
 
-              <div className="p-3 bg-white rounded-xl border border-ivory-300 flex items-start gap-3">
+              <div className="p-3 bg-white rounded-xl border border-parchment-300 flex items-start gap-3">
                 <input
                   type="checkbox"
                   id="consent-res"
@@ -393,7 +393,7 @@ export const OnboardingWizard: React.FC = () => {
                 </label>
               </div>
 
-              <div className="p-3 bg-white rounded-xl border border-ivory-300 flex items-start gap-3">
+              <div className="p-3 bg-white rounded-xl border border-parchment-300 flex items-start gap-3">
                 <input
                   type="checkbox"
                   id="consent-rem"
@@ -413,12 +413,12 @@ export const OnboardingWizard: React.FC = () => {
         )}
 
         {/* Footer Navigation Buttons */}
-        <div className="flex justify-between items-center pt-4 border-t border-ivory-200">
+        <div className="flex justify-between items-center pt-4 border-t border-parchment-200">
           {step > 1 ? (
             <button
               type="button"
               onClick={() => setStep(step - 1)}
-              className="flex items-center gap-1.5 px-4 py-2 border border-ivory-300 rounded-xl text-xs font-semibold text-slate-600 hover:bg-ivory-100 transition-colors"
+              className="flex items-center gap-1.5 px-4 py-2 border border-parchment-300 rounded-xl text-xs font-semibold text-slate-600 hover:bg-parchment-100 transition-colors"
             >
               <ArrowLeft className="w-4 h-4" />
               <span>Back</span>

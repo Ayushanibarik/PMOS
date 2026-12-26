@@ -1,0 +1,140 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 940" width="1440" height="940" font-family="Source Sans 3, system-ui, sans-serif">
+  <!-- Iteration 2: High-Density 3-Column Clinical Physician Workbench -->
+  <rect width="1440" height="940" fill="#F2F5F5"/>
+
+  <!-- Top Clinical Header Bar (Deep Cypress #0F2C2B) -->
+  <rect width="1440" height="54" fill="#0F2C2B"/>
+  <g transform="translate(24, 15)">
+    <circle cx="12" cy="12" r="9.5" fill="none" stroke="#E1ECEA" stroke-width="1.8" stroke-dasharray="44 16" stroke-linecap="round" transform="rotate(-110 12 12)"/>
+    <path d="M 15 4.5 A 7.5 7.5 0 0 1 19 14" fill="none" stroke="#DFAD9F" stroke-width="2" stroke-linecap="round"/>
+    <text x="30" y="17" font-family="Newsreader, Georgia, serif" font-size="18" fill="#FFFFFF">CycleAware</text>
+    <text x="128" y="16" font-size="11" font-weight="600" fill="#96BDB8" letter-spacing="1">CLINICAL WORKBENCH</text>
+  </g>
+  <text x="1110" y="32" font-size="12" fill="#E1ECEA">Dr. Priya Mukherjee · MCI-GYN-2018-84729</text>
+  <rect x="1352" y="12" width="68" height="30" rx="6" fill="#1B4D4B" stroke="#2E6B68"/>
+  <text x="1386" y="31" text-anchor="middle" font-size="12" font-weight="600" fill="#FFFFFF">Sign out</text>
+
+  <!-- LEFT RAIL: Persistent Master Patient Roster (280px) -->
+  <rect y="54" width="280" height="822" fill="#FFFFFF"/>
+  <line x1="280" y1="54" x2="280" y2="876" stroke="#CFD7D7"/>
+  <text x="20" y="84" font-size="11" font-weight="700" fill="#637070" letter-spacing="0.6">AUTHORIZED ROSTER (3)</text>
+  <rect x="20" y="96" width="176" height="34" rx="6" fill="#F8FAFA" stroke="#CFD7D7"/>
+  <text x="30" y="118" font-family="IBM Plex Mono, monospace" font-size="12" fill="#637070">CA-TOKEN</text>
+  <rect x="204" y="96" width="56" height="34" rx="6" fill="#1B4D4B"/>
+  <text x="232" y="118" text-anchor="middle" font-size="12" font-weight="600" fill="#FFFFFF">Link</text>
+
+  <line x1="0" y1="146" x2="280" y2="146" stroke="#E4E9E9"/>
+  <!-- Active patient -->
+  <rect x="0" y="146" width="280" height="78" fill="#F1F6F5"/>
+  <rect x="0" y="146" width="3" height="78" fill="#1B4D4B"/>
+  <text x="20" y="176" font-size="14" font-weight="600" fill="#131919">Aanya Sharma</text>
+  <text x="20" y="196" font-family="IBM Plex Mono, monospace" font-size="11" fill="#485353">26y · Gyn 13y · Avg 42d</text>
+  <circle cx="256" cy="172" r="4" fill="#B3372C"/>
+  <line x1="0" y1="224" x2="280" y2="224" stroke="#E4E9E9"/>
+
+  <text x="20" y="254" font-size="14" font-weight="500" fill="#313A3A">Meera Nair</text>
+  <text x="20" y="274" font-family="IBM Plex Mono, monospace" font-size="11" fill="#637070">29y · Gyn 16y · Avg 29d</text>
+  <circle cx="256" cy="250" r="4" fill="#3B7059"/>
+  <line x1="0" y1="302" x2="280" y2="302" stroke="#E4E9E9"/>
+
+  <text x="20" y="332" font-size="14" font-weight="500" fill="#313A3A">Kavya Rao</text>
+  <text x="20" y="352" font-family="IBM Plex Mono, monospace" font-size="11" fill="#637070">19y · Gyn 6y · Avg 36d</text>
+  <circle cx="256" cy="328" r="4" fill="#A06A14"/>
+  <line x1="0" y1="380" x2="280" y2="380" stroke="#E4E9E9"/>
+
+  <!-- CENTER CLINICAL CANVAS (840px) -->
+  <g transform="translate(304, 74)">
+    <!-- Compact Patient Header -->
+    <text x="0" y="24" font-size="22" font-weight="600" fill="#131919">Aanya Sharma</text>
+    <text x="158" y="23" font-family="IBM Plex Mono, monospace" font-size="12" fill="#485353">26y · Menarche 13y · Gyn age 13y · No hormonal contraception</text>
+    <rect x="688" y="4" width="136" height="32" rx="6" fill="#FFFFFF" stroke="#CFD7D7"/>
+    <text x="756" y="24" text-anchor="middle" font-size="12" font-weight="600" fill="#131919">Export Summary</text>
+
+    <!-- Sharp Hairline Tabs -->
+    <g transform="translate(0, 56)">
+      <text x="0" y="0" font-size="13" font-weight="600" fill="#1B4D4B">Overview &amp; Criteria</text>
+      <rect x="0" y="10" width="112" height="2" fill="#1B4D4B"/>
+      <text x="136" y="0" font-size="13" fill="#485353">Cycles &amp; β_drift</text>
+      <text x="256" y="0" font-size="13" fill="#485353">Metabolic</text>
+      <text x="342" y="0" font-size="13" fill="#485353">Biomarkers</text>
+      <text x="434" y="0" font-size="13" fill="#485353">Labs &amp; Imaging</text>
+      <text x="546" y="0" font-size="13" fill="#485353">Encounter Note</text>
+      <line x1="0" y1="12" x2="824" y2="12" stroke="#CFD7D7"/>
+    </g>
+
+    <!-- High-Density Metrics Strip (Tabular Mono) -->
+    <rect y="84" width="824" height="68" rx="6" fill="#FFFFFF" stroke="#CFD7D7"/>
+    <g transform="translate(20, 108)">
+      <text x="0" y="0" font-size="10.5" font-weight="700" fill="#637070">MEAN / MEDIAN</text>
+      <text x="0" y="24" font-family="IBM Plex Mono, monospace" font-size="16" font-weight="600" fill="#131919">42.1d / 41.0d</text>
+      <line x1="154" y1="-10" x2="154" y2="32" stroke="#E4E9E9"/>
+
+      <text x="174" y="0" font-size="10.5" font-weight="700" fill="#637070">β_DRIFT SLOPE</text>
+      <text x="174" y="24" font-family="IBM Plex Mono, monospace" font-size="16" font-weight="600" fill="#B3372C">+1.4 d/cyc</text>
+      <line x1="316" y1="-10" x2="316" y2="32" stroke="#E4E9E9"/>
+
+      <text x="336" y="0" font-size="10.5" font-weight="700" fill="#637070">BMI (IN) / WHtR</text>
+      <text x="336" y="24" font-family="IBM Plex Mono, monospace" font-size="16" font-weight="600" fill="#A06A14">24.2 / 0.54</text>
+      <line x1="484" y1="-10" x2="484" y2="32" stroke="#E4E9E9"/>
+
+      <text x="504" y="0" font-size="10.5" font-weight="700" fill="#637070">rPPG SQI / RMSSD</text>
+      <text x="504" y="24" font-family="IBM Plex Mono, monospace" font-size="16" font-weight="600" fill="#3B7059">0.89 / 38.5ms</text>
+      <line x1="658" y1="-10" x2="658" y2="32" stroke="#E4E9E9"/>
+
+      <text x="678" y="0" font-size="10.5" font-weight="700" fill="#637070">PAI SCORE</text>
+      <text x="678" y="24" font-family="IBM Plex Mono, monospace" font-size="16" font-weight="600" fill="#B3372C">72 / 100</text>
+    </g>
+
+    <!-- TreeSHAP / Attribution & Recent Labs Table -->
+    <rect y="172" width="824" height="260" rx="6" fill="#FFFFFF" stroke="#CFD7D7"/>
+    <text x="20" y="202" font-size="13" font-weight="700" fill="#131919">Feature Attribution &amp; Decision Drivers (Directional Model Contributions)</text>
+    <text x="804" y="202" text-anchor="end" font-family="IBM Plex Mono, monospace" font-size="11" fill="#637070">Brier 0.082 · Non-diagnostic</text>
+    <line x1="20" y1="214" x2="804" y2="214" stroke="#E4E9E9"/>
+    <text x="20" y="250" font-size="13" fill="#313A3A">Longitudinal cycle variance</text><rect x="280" y="238" width="220" height="12" rx="2" fill="#B3372C"/><text x="514" y="249" font-family="IBM Plex Mono, monospace" font-size="12" fill="#B3372C">+0.280</text>
+    <text x="20" y="290" font-size="13" fill="#313A3A">Hyperandrogenism (RVI-adjusted)</text><rect x="280" y="278" width="188" height="12" rx="2" fill="#B3372C"/><text x="482" y="289" font-family="IBM Plex Mono, monospace" font-size="12" fill="#B3372C">+0.240</text>
+    <text x="20" y="330" font-size="13" fill="#313A3A">Asian-Indian metabolic markers</text><rect x="280" y="318" width="142" height="12" rx="2" fill="#A06A14"/><text x="436" y="329" font-family="IBM Plex Mono, monospace" font-size="12" fill="#A06A14">+0.180</text>
+    <text x="20" y="370" font-size="13" fill="#313A3A">Serum endocrine balance</text><rect x="280" y="358" width="90" height="12" rx="2" fill="#3B7059"/><text x="384" y="369" font-family="IBM Plex Mono, monospace" font-size="12" fill="#3B7059">-0.050</text>
+    <text x="20" y="412" font-size="11.5" fill="#637070">Note: Model attributions do not replace physician examination, lab confirmation, or differential exclusion.</text>
+
+    <!-- Structured Table -->
+    <rect y="452" width="824" height="316" rx="6" fill="#FFFFFF" stroke="#CFD7D7"/>
+    <text x="20" y="482" font-size="13" font-weight="700" fill="#131919">Recent Laboratory Assays (Phase-Contextualized)</text>
+    <line x1="0" y1="496" x2="824" y2="496" stroke="#E4E9E9"/>
+    <text x="20" y="520" font-size="10.5" font-weight="700" fill="#637070">DATE</text>
+    <text x="140" y="520" font-size="10.5" font-weight="700" fill="#637070">ASSAY</text>
+    <text x="410" y="520" font-size="10.5" font-weight="700" fill="#637070">VALUE</text>
+    <text x="550" y="520" font-size="10.5" font-weight="700" fill="#637070">REF INTERVAL</text>
+    <text x="720" y="520" font-size="10.5" font-weight="700" fill="#637070">STATUS</text>
+    <line x1="0" y1="532" x2="824" y2="532" stroke="#E4E9E9"/>
+    <text x="20" y="564" font-family="IBM Plex Mono, monospace" font-size="12.5" fill="#485353">2026-10-12</text><text x="140" y="564" font-size="13" font-weight="600" fill="#131919">Total Testosterone</text><text x="410" y="564" font-family="IBM Plex Mono, monospace" font-size="12.5" fill="#B3372C">0.78 ng/mL</text><text x="550" y="564" font-family="IBM Plex Mono, monospace" font-size="12" fill="#637070">0.15–0.60</text><text x="720" y="564" font-size="12" font-weight="600" fill="#B3372C">Elevated</text>
+    <line x1="0" y1="582" x2="824" y2="582" stroke="#F2F5F5"/>
+    <text x="20" y="614" font-family="IBM Plex Mono, monospace" font-size="12.5" fill="#485353">2026-10-12</text><text x="140" y="614" font-size="13" font-weight="600" fill="#131919">TSH</text><text x="410" y="614" font-family="IBM Plex Mono, monospace" font-size="12.5" fill="#131919">2.4 mIU/L</text><text x="550" y="614" font-family="IBM Plex Mono, monospace" font-size="12" fill="#637070">0.4–4.0</text><text x="720" y="614" font-size="12" font-weight="600" fill="#3B7059">Within range</text>
+    <line x1="0" y1="632" x2="824" y2="632" stroke="#F2F5F5"/>
+    <text x="20" y="664" font-family="IBM Plex Mono, monospace" font-size="12.5" fill="#485353">2026-10-12</text><text x="140" y="664" font-size="13" font-weight="600" fill="#131919">Prolactin</text><text x="410" y="664" font-family="IBM Plex Mono, monospace" font-size="12.5" fill="#131919">12.5 ng/mL</text><text x="550" y="664" font-family="IBM Plex Mono, monospace" font-size="12" fill="#637070">4.8–23.3</text><text x="720" y="664" font-size="12" font-weight="600" fill="#3B7059">Within range</text>
+  </g>
+
+  <!-- RIGHT STICKY SNAPSHOT RAIL (288px) -->
+  <rect x="1152" y="54" width="288" height="822" fill="#FFFFFF"/>
+  <line x1="1152" y1="54" x2="1152" y2="876" stroke="#CFD7D7"/>
+  <g transform="translate(1174, 84)">
+    <text x="0" y="0" font-size="11" font-weight="700" fill="#637070" letter-spacing="0.6">ROTTERDAM CRITERIA (2023)</text>
+    <circle cx="6" cy="28" r="4" fill="#B3372C"/><text x="18" y="32" font-size="13" font-weight="600" fill="#131919">Oligo / Anovulation</text>
+    <circle cx="6" cy="56" r="4" fill="#B3372C"/><text x="18" y="60" font-size="13" font-weight="600" fill="#131919">Hyperandrogenism</text>
+    <circle cx="6" cy="84" r="4" fill="#9BA7A7"/><text x="18" y="88" font-size="13" fill="#485353">PCOM (Ultrasound pending)</text>
+    <line x1="0" y1="112" x2="244" y2="112" stroke="#E4E9E9"/>
+
+    <text x="0" y="142" font-size="11" font-weight="700" fill="#637070" letter-spacing="0.6">DIFFERENTIAL EXCLUSIONS</text>
+    <text x="0" y="172" font-size="13" fill="#313A3A">TSH</text><text x="244" y="172" text-anchor="end" font-family="IBM Plex Mono, monospace" font-size="12" fill="#3B7059">2.4 ✓</text>
+    <text x="0" y="200" font-size="13" fill="#313A3A">Prolactin</text><text x="244" y="200" text-anchor="end" font-family="IBM Plex Mono, monospace" font-size="12" fill="#3B7059">12.5 ✓</text>
+    <text x="0" y="228" font-size="13" fill="#313A3A">17-OH Progesterone</text><text x="244" y="228" text-anchor="end" font-family="IBM Plex Mono, monospace" font-size="12" fill="#A06A14">Pending</text>
+    <line x1="0" y1="256" x2="244" y2="256" stroke="#E4E9E9"/>
+
+    <text x="0" y="286" font-size="11" font-weight="700" fill="#637070" letter-spacing="0.6">QUICK ACTION</text>
+    <rect y="302" width="244" height="38" rx="6" fill="#1B4D4B"/>
+    <text x="122" y="326" text-anchor="middle" font-size="13" font-weight="600" fill="#FFFFFF">Add encounter note</text>
+  </g>
+
+  <rect x="0" y="876" width="1440" height="64" fill="#EAF2F1"/>
+  <line x1="0" y1="876" x2="1440" y2="876" stroke="#C2D9D6"/>
+  <text x="32" y="913" font-size="13" font-weight="600" fill="#1B4D4B">V2 REFINEMENT ✓ Persistent 3-column master-detail workbench (roster + analytics + sticky Rotterdam rail); IBM Plex Mono tabular numbers; crisp 6px radii clearly distinguish physician UI from patient sanctuary.</text>
+</svg>
